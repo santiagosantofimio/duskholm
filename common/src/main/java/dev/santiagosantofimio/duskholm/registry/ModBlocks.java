@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
-import dev.santiagosantofimio.duskholm.block.DuskPortalBlock;
+import dev.santiagosantofimio.duskholm.block.ConstellationPillarBlock;
+import dev.santiagosantofimio.duskholm.block.StarAltarBlock;
 import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -22,8 +23,8 @@ import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 
-	public static Supplier<Block> PORTAL_FRAME;
-	public static Supplier<Block> DUSK_PORTAL;
+	public static Supplier<Block> STAR_ALTAR;
+	public static Supplier<Block> CONSTELLATION_PILLAR;
 	public static Supplier<Block> DUSK_STONE;
 	public static Supplier<Block> DUSK_SOIL;
 	public static Supplier<Block> DUSKWOOD_LOG;
@@ -47,12 +48,13 @@ public final class ModBlocks {
 	}
 
 	public static void register() {
-		PORTAL_FRAME = block("portal_frame", properties -> new Block(properties
-				.mapColor(MapColor.COLOR_PURPLE).strength(4.0F, 30.0F).sound(SoundType.DEEPSLATE_BRICKS)
+		STAR_ALTAR = block("star_altar", properties -> new StarAltarBlock(properties
+				.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 30.0F).sound(SoundType.AMETHYST)
+				.lightLevel(state -> 8).requiresCorrectToolForDrops()));
+		CONSTELLATION_PILLAR = block("constellation_pillar", properties -> new ConstellationPillarBlock(properties
+				.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 30.0F).sound(SoundType.DEEPSLATE_BRICKS)
+				.lightLevel(state -> state.getValue(ConstellationPillarBlock.CHARGED) ? 10 : 0)
 				.requiresCorrectToolForDrops()));
-		DUSK_PORTAL = block("dusk_portal", properties -> new DuskPortalBlock(properties
-				.mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().strength(-1.0F).sound(SoundType.GLASS)
-				.lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE).noLootTable()));
 		DUSK_STONE = block("dusk_stone", properties -> new Block(properties
 				.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
 		DUSK_SOIL = block("dusk_soil", properties -> new Block(properties
