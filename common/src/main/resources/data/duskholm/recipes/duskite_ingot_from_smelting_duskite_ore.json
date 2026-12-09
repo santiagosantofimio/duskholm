@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "duskite_ingot",
+  "ingredient": {
+    "item": "duskholm:duskite_ore"
+  },
+  "result": "duskholm:duskite_ingot"
+}

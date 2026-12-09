@@ -20,7 +20,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -116,25 +115,25 @@ public class PortalGameTests implements FabricGameTest {
 		player.setPos(Vec3.atBottomCenterOf(start));
 
 		ServerLevel end = overworld.getServer().getLevel(Level.END);
-		DimensionTransition toDusk = DuskPortalTravel.travelTo(end, true, player);
-		String problem = checkSafe(toDusk.newLevel(), toDusk.pos());
+		DuskPortalTravel.Exit toDusk = DuskPortalTravel.travelTo(end, true, player);
+		String problem = checkSafe(toDusk.level(), toDusk.position());
 		if (problem != null) {
 			helper.fail("Column-scan arrival unsafe: " + problem);
 			return;
 		}
-		DimensionTransition again = DuskPortalTravel.travelTo(end, true, player);
-		if (again == null || again.pos().distanceTo(toDusk.pos()) > 3.0) {
+		DuskPortalTravel.Exit again = DuskPortalTravel.travelTo(end, true, player);
+		if (again == null || again.position().distanceTo(toDusk.position()) > 3.0) {
 			helper.fail("second trip built a new portal instead of reusing");
 			return;
 		}
 		Entity arrived = player;
-		arrived.setPos(toDusk.pos());
-		DimensionTransition back = DuskPortalTravel.travelTo(overworld, false, arrived);
-		if (back == null || !back.newLevel().dimension().equals(Level.OVERWORLD)) {
+		arrived.setPos(toDusk.position());
+		DuskPortalTravel.Exit back = DuskPortalTravel.travelTo(overworld, false, arrived);
+		if (back == null || !back.level().dimension().equals(Level.OVERWORLD)) {
 			helper.fail("return trip did not reach the Overworld");
 			return;
 		}
-		problem = checkSafe(back.newLevel(), back.pos());
+		problem = checkSafe(back.level(), back.position());
 		if (problem != null) {
 			helper.fail("Overworld arrival unsafe: " + problem);
 			return;

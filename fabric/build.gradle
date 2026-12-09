@@ -2,7 +2,6 @@ plugins {
 	id 'fabric-loom' version "${loom_version}"
 }
 
-evaluationDependsOn(':common')
 
 base {
 	archivesName = "${mod_id}-fabric"
@@ -13,11 +12,10 @@ dependencies {
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-	compileOnly project(':common')
 }
 
-sourceSets.main.java.srcDirs += project(':common').sourceSets.main.java.srcDirs
-sourceSets.main.resources.srcDirs += project(':common').sourceSets.main.resources.srcDirs
+sourceSets.main.java.srcDirs += rootProject.file('common/src/main/java')
+sourceSets.main.resources.srcDirs += rootProject.file('common/src/main/resources')
 
 processResources {
 	inputs.property 'version', mod_version

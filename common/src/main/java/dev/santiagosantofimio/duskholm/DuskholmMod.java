@@ -1,6 +1,5 @@
 package dev.santiagosantofimio.duskholm;
 
-import dev.santiagosantofimio.duskholm.registry.ModArmorMaterials;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
@@ -15,13 +14,12 @@ public final class DuskholmMod {
 	}
 
 	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+		return new ResourceLocation(MOD_ID, path);
 	}
 
 	public static void init() {
 		ModBlocks.register();
 		ModEntities.register();
-		ModArmorMaterials.register();
 		ModItems.register();
 		ModTabs.register();
 	}

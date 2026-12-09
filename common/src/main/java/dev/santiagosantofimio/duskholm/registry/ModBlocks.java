@@ -61,11 +61,11 @@ public final class ModBlocks {
 		DUSK_CRYSTAL_BLOCK = block("dusk_crystal_block", () -> new Block(Properties.of()
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F).sound(SoundType.AMETHYST).lightLevel(state -> 12)
 				.requiresCorrectToolForDrops()));
-		DUSKITE_ORE = block("duskite_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), Properties.of()
-				.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).requiresCorrectToolForDrops()));
-		DEEPSLATE_DUSKITE_ORE = block("deepslate_duskite_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5),
+		DUSKITE_ORE = block("duskite_ore", () -> new DropExperienceBlock(Properties.of()
+				.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
+		DEEPSLATE_DUSKITE_ORE = block("deepslate_duskite_ore", () -> new DropExperienceBlock(
 				Properties.of().mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE)
-						.requiresCorrectToolForDrops()));
+						.requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
 		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of()
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).sound(SoundType.METAL)
 				.requiresCorrectToolForDrops()));

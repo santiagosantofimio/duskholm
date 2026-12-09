@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
@@ -44,11 +44,11 @@ public final class ModEntities {
 		platform.registerAttributes(SHADE, ShadeEntity::createAttributes);
 		platform.registerAttributes(DUSK_SOVEREIGN, DuskSovereignEntity::createAttributes);
 
-		platform.registerSpawnPlacement(GLIMMERHEN, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+		platform.registerSpawnPlacement(GLIMMERHEN, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP));
-		platform.registerSpawnPlacement(GLOOMHORN, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+		platform.registerSpawnPlacement(GLOOMHORN, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP));
-		platform.registerSpawnPlacement(SHADE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+		platform.registerSpawnPlacement(SHADE, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				ShadeEntity::checkSpawn);
 	}
 }

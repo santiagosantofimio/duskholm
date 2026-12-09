@@ -3,26 +3,34 @@ package dev.santiagosantofimio.duskholm.fabric;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
+import java.util.List;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.Block;
 
 public final class FabricPlatform implements Platform {
+
+	@Override
+	public Supplier<Item> registerSpawnEgg(String name, Supplier<? extends EntityType<? extends Mob>> type, int primary,
+			int secondary) {
+		return registerItem(name, () -> new SpawnEggItem(type.get(), primary, secondary, new Item.Properties()));
+	}
 
 	@Override
 	public Supplier<Block> registerBlock(String name, Supplier<Block> factory) {
@@ -37,16 +45,15 @@ public final class FabricPlatform implements Platform {
 	}
 
 	@Override
-	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory) {
-		CreativeModeTab tab = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, DuskholmMod.id(name), factory.get());
+	public Supplier<CreativeModeTab> registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
+			Supplier<List<Item>> contents) {
+		CreativeModeTab tab = FabricItemGroup.builder()
+				.title(title)
+				.icon(icon)
+				.displayItems((parameters, output) -> contents.get().forEach(output::accept))
+				.build();
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, DuskholmMod.id(name), tab);
 		return () -> tab;
-	}
-
-	@Override
-	public Supplier<Holder<ArmorMaterial>> registerArmorMaterial(String name, Supplier<ArmorMaterial> factory) {
-		Holder<ArmorMaterial> holder = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, DuskholmMod.id(name),
-				factory.get());
-		return () -> holder;
 	}
 
 	@Override
@@ -62,7 +69,7 @@ public final class FabricPlatform implements Platform {
 	}
 
 	@Override
-	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacementType placement,
+	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacements.Type placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
 		SpawnPlacements.register(type.get(), placement, heightmap, predicate);
 	}

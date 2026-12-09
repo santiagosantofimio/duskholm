@@ -1,35 +1,70 @@
 package dev.santiagosantofimio.duskholm.registry;
 
-import dev.santiagosantofimio.duskholm.DuskholmMod;
-import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
-import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
-public final class ModArmorMaterials {
+public final class ModArmorMaterials implements ArmorMaterial {
+	public static final ModArmorMaterials DUSKITE = new ModArmorMaterials();
 
-	public static Supplier<Holder<ArmorMaterial>> DUSKITE;
+	private static final Map<ArmorItem.Type, Integer> DEFENSE = new EnumMap<>(ArmorItem.Type.class);
+	private static final Map<ArmorItem.Type, Integer> DURABILITY = new EnumMap<>(ArmorItem.Type.class);
+
+	static {
+		DEFENSE.put(ArmorItem.Type.BOOTS, 3);
+		DEFENSE.put(ArmorItem.Type.LEGGINGS, 6);
+		DEFENSE.put(ArmorItem.Type.CHESTPLATE, 8);
+		DEFENSE.put(ArmorItem.Type.HELMET, 3);
+		DURABILITY.put(ArmorItem.Type.BOOTS, 13 * 35);
+		DURABILITY.put(ArmorItem.Type.LEGGINGS, 15 * 35);
+		DURABILITY.put(ArmorItem.Type.CHESTPLATE, 16 * 35);
+		DURABILITY.put(ArmorItem.Type.HELMET, 11 * 35);
+	}
 
 	private ModArmorMaterials() {
 	}
 
-	public static void register() {
-		DUSKITE = Platforms.get().registerArmorMaterial("duskite", () -> {
-			Map<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
-			defense.put(ArmorItem.Type.BOOTS, 3);
-			defense.put(ArmorItem.Type.LEGGINGS, 6);
-			defense.put(ArmorItem.Type.CHESTPLATE, 8);
-			defense.put(ArmorItem.Type.HELMET, 3);
-			defense.put(ArmorItem.Type.BODY, 11);
-			return new ArmorMaterial(defense, 12, SoundEvents.ARMOR_EQUIP_DIAMOND,
-					() -> Ingredient.of(ModItems.DUSKITE_INGOT.get()),
-					List.of(new ArmorMaterial.Layer(DuskholmMod.id("duskite"))), 2.0F, 0.0F);
-		});
+	@Override
+	public int getDurabilityForType(ArmorItem.Type type) {
+		return DURABILITY.get(type);
+	}
+
+	@Override
+	public int getDefenseForType(ArmorItem.Type type) {
+		return DEFENSE.get(type);
+	}
+
+	@Override
+	public int getEnchantmentValue() {
+		return 12;
+	}
+
+	@Override
+	public SoundEvent getEquipSound() {
+		return SoundEvents.ARMOR_EQUIP_DIAMOND;
+	}
+
+	@Override
+	public Ingredient getRepairIngredient() {
+		return Ingredient.of(ModItems.DUSKITE_INGOT.get());
+	}
+
+	@Override
+	public String getName() {
+		return "duskholm:duskite";
+	}
+
+	@Override
+	public float getToughness() {
+		return 2.0F;
+	}
+
+	@Override
+	public float getKnockbackResistance() {
+		return 0.0F;
 	}
 }

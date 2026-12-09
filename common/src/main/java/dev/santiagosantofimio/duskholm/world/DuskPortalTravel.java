@@ -12,7 +12,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 public final class DuskPortalTravel {
@@ -25,7 +28,27 @@ public final class DuskPortalTravel {
 	private DuskPortalTravel() {
 	}
 
-	public static DimensionTransition destination(ServerLevel source, Entity entity) {
+	private static final Map<UUID, long[]> WAITING = new ConcurrentHashMap<>();
+
+	public record Exit(ServerLevel level, Vec3 position, float yRot, float xRot) {
+	}
+
+	public static void touch(ServerLevel level, ServerPlayer player) {
+		long now = level.getGameTime();
+		long[] state = WAITING.compute(player.getUUID(), (id, previous) ->
+				previous == null || now - previous[1] > 2 ? new long[] {now, now} : new long[] {previous[0], now});
+		int required = player.getAbilities().invulnerable ? 1 : DuskholmConfig.get().portalTransitionTicks();
+		if (now - state[0] < required) {
+			return;
+		}
+		WAITING.remove(player.getUUID());
+		Exit exit = destination(level, player);
+		if (exit != null) {
+			player.teleportTo(exit.level(), exit.position().x, exit.position().y, exit.position().z, exit.yRot(), exit.xRot());
+		}
+	}
+
+	public static Exit destination(ServerLevel source, Entity entity) {
 		ServerLevel target = source.getServer().getLevel(DuskholmDimensions.counterpart(source.dimension()));
 		if (target == null) {
 			return null;
@@ -33,10 +56,9 @@ public final class DuskPortalTravel {
 		return travelTo(target, target.dimension().equals(DuskholmDimensions.DUSKHOLM), entity);
 	}
 
-	public static DimensionTransition travelTo(ServerLevel target, boolean scanColumn, Entity entity) {
+	public static Exit travelTo(ServerLevel target, boolean scanColumn, Entity entity) {
 		Vec3 exit = resolveExit(target, scanColumn, entity.blockPosition());
-		return new DimensionTransition(target, exit, Vec3.ZERO, entity.getYRot(), entity.getXRot(),
-				DimensionTransition.DO_NOTHING);
+		return new Exit(target, exit, entity.getYRot(), entity.getXRot());
 	}
 
 	private static Vec3 resolveExit(ServerLevel target, boolean scanColumn, BlockPos origin) {

@@ -107,7 +107,7 @@ public class DuskSovereignEntity extends Monster {
 			ShadeEntity shade = ModEntities.SHADE.get().create(serverLevel);
 			if (shade != null) {
 				shade.moveTo(getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, random.nextFloat() * 360.0F, 0.0F);
-				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
 				shade.setTarget(getTarget());
 				serverLevel.addFreshEntity(shade);
 			}

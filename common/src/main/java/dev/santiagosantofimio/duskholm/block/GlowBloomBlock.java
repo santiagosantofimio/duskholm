@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class GlowBloomBlock extends FlowerBlock {
 
 	public GlowBloomBlock(Properties properties) {
-		super(MobEffects.NIGHT_VISION, 5.0F, properties);
+		super(MobEffects.NIGHT_VISION, 5, properties);
 	}
 
 	@Override
