@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "duskholm:block/constellation_pillar_top",
+    "side": "duskholm:block/constellation_pillar_side"
+  }
+}

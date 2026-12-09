@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "duskholm:block/star_altar_top",
+    "side": "duskholm:block/star_altar_side",
+    "bottom": "duskholm:block/star_altar_side"
+  }
+}
