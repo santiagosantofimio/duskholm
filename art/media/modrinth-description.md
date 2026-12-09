@@ -24,7 +24,7 @@ The altar you arrive at stays charged, so you can always go back. On 1.16.5, whi
 ## What is inside
 
 - A new dimension with floating islands and safe arrival.
-- Three biomes: Twilight Forest, Crystal Plain and Spectral Swamp.
+- Three biomes: Gloaming Grove, Crystal Plain and Spectral Swamp.
 - Duskwood trees, glow blooms, crystals, duskite ore, tools and armor.
 - Glimmerhen, Gloomhorn and Shade creatures.
 - Ruins with loot and a boss fortress with the Dusk Sovereign.
