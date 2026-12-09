@@ -1,6 +1,10 @@
 {
-  "carvers": {},
+  "depth": 0.1,
+  "scale": 0.2,
+  "temperature": 0.5,
   "downfall": 0.6,
+  "precipitation": "none",
+  "category": "forest",
   "effects": {
     "fog_color": 3811934,
     "foliage_color": 8214742,
@@ -15,21 +19,27 @@
       "tick_delay": 6000
     },
     "particle": {
+      "probability": 0.004,
       "options": {
-        "type": "minecraft:spore_blossom_air"
-      },
-      "probability": 0.004
+        "type": "minecraft:warped_spore"
+      }
     }
   },
+  "surface_builder": "duskholm:twilight_forest",
+  "carvers": {},
   "features": [
     [],
     [],
     [],
     [],
-    [],
+    [
+      "duskholm:ruins",
+      "duskholm:fortress"
+    ],
     [],
     [
-      "duskholm:ore_duskite"
+      "duskholm:ore_duskite",
+      "duskholm:ore_duskite_deep"
     ],
     [],
     [],
@@ -38,11 +48,9 @@
       "duskholm:glow_bloom_patch"
     ]
   ],
-  "has_precipitation": false,
-  "spawn_costs": {},
+  "starts": [],
   "spawners": {
     "ambient": [],
-    "axolotls": [],
     "creature": [
       {
         "type": "duskholm:glimmerhen",
@@ -60,9 +68,8 @@
         "maxCount": 3
       }
     ],
-    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "spawn_costs": {}
 }

@@ -1,18 +1,17 @@
 package dev.santiagosantofimio.duskholm.registry;
 
 import dev.santiagosantofimio.duskholm.block.DuskPortalBlock;
+import dev.santiagosantofimio.duskholm.block.DuskiteOreBlock;
 import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
-import java.util.function.Supplier;
-import net.minecraft.util.valueproviders.UniformInt;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
+import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MaterialColor;
 
 public final class ModBlocks {
 
@@ -37,37 +36,31 @@ public final class ModBlocks {
 	}
 
 	public static void register() {
-		PORTAL_FRAME = block("portal_frame", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_PURPLE).strength(4.0F, 30.0F).sound(SoundType.DEEPSLATE_BRICKS)
-				.requiresCorrectToolForDrops()));
-		DUSK_PORTAL = block("dusk_portal", () -> new DuskPortalBlock(Properties.of()
-				.mapColor(MapColor.COLOR_PURPLE).noCollission().noOcclusion().strength(-1.0F).sound(SoundType.GLASS)
-				.lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable()));
-		DUSK_STONE = block("dusk_stone", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
-		DUSK_SOIL = block("dusk_soil", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_PURPLE).strength(0.5F).sound(SoundType.MOSS)));
-		DUSKWOOD_LOG = block("duskwood_log", () -> new RotatedPillarBlock(Properties.of()
-				.mapColor(MapColor.COLOR_BLUE).strength(2.0F).sound(SoundType.WOOD)));
-		DUSKWOOD_PLANKS = block("duskwood_planks", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_BLUE).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-		DUSKWOOD_LEAVES = block("duskwood_leaves", () -> new LeavesBlock(Properties.of()
-				.mapColor(MapColor.COLOR_PURPLE).strength(0.2F).sound(SoundType.AZALEA_LEAVES).noOcclusion()
+		PORTAL_FRAME = block("portal_frame", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_PURPLE)
+				.strength(4.0F, 30.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+		DUSK_PORTAL = block("dusk_portal", () -> new DuskPortalBlock(Properties.of(Material.PORTAL, MaterialColor.COLOR_PURPLE)
+				.noCollission().strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 11).noDrops()));
+		DUSK_STONE = block("dusk_stone", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_BLUE)
+				.strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+		DUSK_SOIL = block("dusk_soil", () -> new Block(Properties.of(Material.DIRT, MaterialColor.COLOR_PURPLE)
+				.strength(0.5F).sound(SoundType.GRAVEL)));
+		DUSKWOOD_LOG = block("duskwood_log", () -> new RotatedPillarBlock(Properties.of(Material.WOOD, MaterialColor.COLOR_BLUE)
+				.strength(2.0F).sound(SoundType.WOOD)));
+		DUSKWOOD_PLANKS = block("duskwood_planks", () -> new Block(Properties.of(Material.WOOD, MaterialColor.COLOR_BLUE)
+				.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+		DUSKWOOD_LEAVES = block("duskwood_leaves", () -> new LeavesBlock(Properties.of(Material.LEAVES, MaterialColor.COLOR_PURPLE)
+				.strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()
 				.isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false)
 				.isViewBlocking((state, level, pos) -> false)));
-		GLOW_BLOOM = block("glow_bloom", () -> new GlowBloomBlock(Properties.of()
-				.mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().sound(SoundType.GRASS)
-				.lightLevel(state -> 10).pushReaction(PushReaction.DESTROY)));
-		DUSK_CRYSTAL_BLOCK = block("dusk_crystal_block", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F).sound(SoundType.AMETHYST).lightLevel(state -> 12)
-				.requiresCorrectToolForDrops()));
-		DUSKITE_ORE = block("duskite_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), Properties.of()
-				.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).requiresCorrectToolForDrops()));
-		DEEPSLATE_DUSKITE_ORE = block("deepslate_duskite_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5),
-				Properties.of().mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE)
-						.requiresCorrectToolForDrops()));
-		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of()
-				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).sound(SoundType.METAL)
-				.requiresCorrectToolForDrops()));
+		GLOW_BLOOM = block("glow_bloom", () -> new GlowBloomBlock(Properties.of(Material.PLANT, MaterialColor.COLOR_LIGHT_BLUE)
+				.noCollission().instabreak().sound(SoundType.GRASS).lightLevel(state -> 10)));
+		DUSK_CRYSTAL_BLOCK = block("dusk_crystal_block", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_LIGHT_BLUE)
+				.strength(1.5F).sound(SoundType.GLASS).lightLevel(state -> 12).requiresCorrectToolForDrops()));
+		DUSKITE_ORE = block("duskite_ore", () -> new DuskiteOreBlock(Properties.of(Material.STONE, MaterialColor.COLOR_BLUE)
+				.strength(3.0F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+		DEEPSLATE_DUSKITE_ORE = block("deepslate_duskite_ore", () -> new DuskiteOreBlock(Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+				.strength(4.5F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of(Material.METAL, MaterialColor.COLOR_LIGHT_BLUE)
+				.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 	}
 }

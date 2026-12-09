@@ -1,6 +1,10 @@
 {
-  "carvers": {},
+  "depth": 0.1,
+  "scale": 0.2,
+  "temperature": 0.4,
   "downfall": 0.9,
+  "precipitation": "none",
+  "category": "swamp",
   "effects": {
     "fog_color": 3033660,
     "foliage_color": 5143132,
@@ -15,36 +19,37 @@
       "tick_delay": 6000
     },
     "particle": {
+      "probability": 0.004,
       "options": {
         "type": "minecraft:white_ash"
-      },
-      "probability": 0.004
+      }
     }
   },
+  "surface_builder": "duskholm:spectral_swamp",
+  "carvers": {},
   "features": [
     [],
     [],
     [],
     [],
-    [],
+    [
+      "duskholm:ruins",
+      "duskholm:fortress"
+    ],
     [],
     [
-      "duskholm:ore_duskite"
+      "duskholm:ore_duskite",
+      "duskholm:ore_duskite_deep"
     ],
     [],
     [],
     [
-      "minecraft:trees_swamp",
-      "minecraft:flower_swamp",
-      "minecraft:brown_mushroom_swamp",
-      "minecraft:red_mushroom_swamp"
+      "duskholm:glow_bloom_patch"
     ]
   ],
-  "has_precipitation": false,
-  "spawn_costs": {},
+  "starts": [],
   "spawners": {
     "ambient": [],
-    "axolotls": [],
     "creature": [
       {
         "type": "duskholm:gloomhorn",
@@ -62,9 +67,8 @@
         "maxCount": 3
       }
     ],
-    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.4
+  "spawn_costs": {}
 }

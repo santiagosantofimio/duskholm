@@ -3,12 +3,14 @@ package dev.santiagosantofimio.duskholm.fabric;
 import dev.santiagosantofimio.duskholm.client.ClientRegistrar;
 import dev.santiagosantofimio.duskholm.client.ModRenderers;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendereregistry.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
@@ -21,8 +23,8 @@ public final class DuskholmFabricClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GLOW_BLOOM.get(), RenderType.cutout());
 		ModRenderers.register(new ClientRegistrar() {
 			@Override
-			public <T extends Entity> void renderer(Supplier<EntityType<T>> type, EntityRendererProvider<T> provider) {
-				EntityRendererRegistry.register(type.get(), provider);
+			public <T extends Entity> void renderer(Supplier<EntityType<T>> type, Function<EntityRenderDispatcher, EntityRenderer<? super T>> factory) {
+				EntityRendererRegistry.INSTANCE.register(type.get(), (dispatcher, context) -> factory.apply(dispatcher));
 			}
 		});
 	}

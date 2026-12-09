@@ -15,7 +15,43 @@ public final class DestinationSearch {
 		boolean isSafe(int x, int y, int z);
 	}
 
-	public record Spot(int x, int y, int z) {
+	public static final class Spot {
+
+		private final int x;
+		private final int y;
+		private final int z;
+
+		public Spot(int x, int y, int z) {
+			this.x = x;
+			this.y = y;
+			this.z = z;
+		}
+
+		public int x() {
+			return x;
+		}
+
+		public int y() {
+			return y;
+		}
+
+		public int z() {
+			return z;
+		}
+
+		@Override
+		public boolean equals(Object other) {
+			if (!(other instanceof Spot)) {
+				return false;
+			}
+			Spot spot = (Spot) other;
+			return x == spot.x && y == spot.y && z == spot.z;
+		}
+
+		@Override
+		public int hashCode() {
+			return 31 * (31 * x + y) + z;
+		}
 	}
 
 	private DestinationSearch() {

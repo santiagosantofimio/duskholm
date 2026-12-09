@@ -1,47 +1,52 @@
 {
-  "type": "minecraft:random_patch",
+  "type": "minecraft:decorated",
   "config": {
-    "tries": 24,
-    "xz_spread": 6,
-    "y_spread": 2,
     "feature": {
-      "feature": {
-        "type": "minecraft:simple_block",
-        "config": {
-          "to_place": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "duskholm:glow_bloom"
+      "type": "minecraft:decorated",
+      "config": {
+        "feature": {
+          "type": "minecraft:decorated",
+          "config": {
+            "feature": {
+              "type": "minecraft:random_patch",
+              "config": {
+                "state_provider": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "duskholm:glow_bloom"
+                  }
+                },
+                "block_placer": {
+                  "type": "minecraft:simple_block_placer"
+                },
+                "whitelist": [],
+                "blacklist": [],
+                "tries": 24,
+                "xspread": 6,
+                "yspread": 2,
+                "zspread": 6,
+                "can_replace": false,
+                "project": true,
+                "need_water": false
+              }
+            },
+            "decorator": {
+              "type": "minecraft:heightmap_world_surface",
+              "config": {}
             }
           }
+        },
+        "decorator": {
+          "type": "minecraft:square",
+          "config": {}
         }
-      },
-      "placement": [
-        {
-          "type": "minecraft:block_predicate_filter",
-          "predicate": {
-            "type": "minecraft:all_of",
-            "predicates": [
-              {
-                "type": "minecraft:matching_blocks",
-                "blocks": "minecraft:air"
-              },
-              {
-                "type": "minecraft:matching_blocks",
-                "offset": [
-                  0,
-                  -1,
-                  0
-                ],
-                "blocks": [
-                  "duskholm:dusk_soil",
-                  "minecraft:calcite"
-                ]
-              }
-            ]
-          }
-        }
-      ]
+      }
+    },
+    "decorator": {
+      "type": "minecraft:count",
+      "config": {
+        "count": 2
+      }
     }
   }
 }

@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[36,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/santiagosantofimio/duskholm/issues"
+
+[[mods]]
+modId = "duskholm"
+version = "${version}"
+displayName = "Duskholm"
+authors = "Santiago Santofimio"
+displayURL = "https://github.com/santiagosantofimio/duskholm"
+logoFile = "assets/duskholm/icon.png"
+description = '''
+A twilight realm of floating islands, glowing flora and a boss.
+'''
+
+[[dependencies.duskholm]]
+modId = "forge"
+mandatory = true
+versionRange = "[${forge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.duskholm]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.16.5,1.17)"
+ordering = "NONE"
+side = "BOTH"

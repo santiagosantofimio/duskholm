@@ -3,19 +3,24 @@
   "id": "duskholm",
   "version": "${version}",
   "name": "Duskholm",
-  "description": "Un reino crepuscular con islas flotantes, flora luminosa y un jefe.",
+  "description": "A twilight realm of floating islands, glowing flora and a boss.",
   "authors": ["Santiago Santofimio"],
+  "contact": {
+    "sources": "https://github.com/santiagosantofimio/duskholm",
+    "issues": "https://github.com/santiagosantofimio/duskholm/issues"
+  },
   "license": "MIT",
   "icon": "assets/duskholm/icon.png",
   "environment": "*",
+  "accessWidener": "duskholm.accesswidener",
   "entrypoints": {
     "main": ["dev.santiagosantofimio.duskholm.fabric.DuskholmFabric"],
     "client": ["dev.santiagosantofimio.duskholm.fabric.DuskholmFabricClient"]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
-    "java": ">=21",
-    "fabric-api": "*"
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric": "*"
   }
 }

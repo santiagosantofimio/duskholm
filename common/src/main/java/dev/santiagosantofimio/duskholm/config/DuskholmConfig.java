@@ -51,7 +51,7 @@ public final class DuskholmConfig {
 		JsonObject root = new JsonObject();
 		if (Files.exists(file)) {
 			try (Reader reader = Files.newBufferedReader(file)) {
-				JsonElement parsed = JsonParser.parseReader(reader);
+				JsonElement parsed = new JsonParser().parse(reader);
 				if (parsed.isJsonObject()) {
 					root = parsed.getAsJsonObject();
 				}

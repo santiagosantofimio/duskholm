@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "duskholm:duskite_block"
+    }
+  ],
+  "result": {
+    "item": "duskholm:duskite_ingot",
+    "count": 9
+  }
+}

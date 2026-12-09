@@ -1,6 +1,5 @@
 package dev.santiagosantofimio.duskholm.world;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -12,15 +11,17 @@ public class DuskholmSavedData extends SavedData {
 
 	private int bossDefeatedCount;
 
-	public static DuskholmSavedData get(MinecraftServer server) {
-		return server.overworld().getDataStorage()
-				.computeIfAbsent(new Factory<>(DuskholmSavedData::new, DuskholmSavedData::load, null), NAME);
+	public DuskholmSavedData() {
+		super(NAME);
 	}
 
-	private static DuskholmSavedData load(CompoundTag tag, HolderLookup.Provider provider) {
-		DuskholmSavedData data = new DuskholmSavedData();
-		data.bossDefeatedCount = tag.getInt(KEY_BOSS_DEFEATED);
-		return data;
+	public static DuskholmSavedData get(MinecraftServer server) {
+		return server.overworld().getDataStorage().computeIfAbsent(DuskholmSavedData::new, NAME);
+	}
+
+	@Override
+	public void load(CompoundTag tag) {
+		bossDefeatedCount = tag.getInt(KEY_BOSS_DEFEATED);
 	}
 
 	public int bossDefeatedCount() {
@@ -33,7 +34,7 @@ public class DuskholmSavedData extends SavedData {
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+	public CompoundTag save(CompoundTag tag) {
 		tag.putInt(KEY_BOSS_DEFEATED, bossDefeatedCount);
 		return tag;
 	}

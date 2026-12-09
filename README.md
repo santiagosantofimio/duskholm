@@ -16,8 +16,8 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 ## Getting in
 
-1. Craft Portal Frames: 8 polished deepslate around 1 amethyst shard gives 4.
-2. Craft a Dusk Shard: amethyst shard, glowstone dust and lapis lazuli, shapeless.
+1. Craft Portal Frames: 8 polished blackstone around 1 quartz gives 4.
+2. Craft a Dusk Shard: quartz, glowstone dust and lapis lazuli, shapeless.
 3. Build a closed rectangle of Portal Frame blocks, at least 2 wide and 3 tall inside, and use the Dusk Shard on the frame.
 4. Step into the portal. The destination is always checked for solid floor, free air and no fluids.
 
@@ -46,9 +46,10 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 
 ```
 ./gradlew build
+cd forge && ./gradlew build
 ```
 
-Requires Gradle on JDK 25 and a Java 21 toolchain. Jars are produced in `fabric/build/libs` and `neoforge/build/libs`.
+Requires a JDK 17 toolchain; jars are downgraded to run on Java 8. Jars are produced in `fabric/build/libs` and `forge/build/libs`.
 
 ## License
 

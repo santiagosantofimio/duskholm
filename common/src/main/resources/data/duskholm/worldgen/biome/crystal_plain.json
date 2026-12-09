@@ -1,6 +1,10 @@
 {
-  "carvers": {},
+  "depth": 0.1,
+  "scale": 0.2,
+  "temperature": 0.7,
   "downfall": 0.2,
+  "precipitation": "none",
+  "category": "plains",
   "effects": {
     "fog_color": 10463464,
     "foliage_color": 11902192,
@@ -15,21 +19,27 @@
       "tick_delay": 6000
     },
     "particle": {
+      "probability": 0.004,
       "options": {
         "type": "minecraft:end_rod"
-      },
-      "probability": 0.004
+      }
     }
   },
+  "surface_builder": "duskholm:crystal_plain",
+  "carvers": {},
   "features": [
     [],
     [],
     [],
     [],
-    [],
+    [
+      "duskholm:ruins",
+      "duskholm:fortress"
+    ],
     [],
     [
-      "duskholm:ore_duskite"
+      "duskholm:ore_duskite",
+      "duskholm:ore_duskite_deep"
     ],
     [],
     [],
@@ -37,11 +47,9 @@
       "duskholm:glow_bloom_patch"
     ]
   ],
-  "has_precipitation": false,
-  "spawn_costs": {},
+  "starts": [],
   "spawners": {
     "ambient": [],
-    "axolotls": [],
     "creature": [
       {
         "type": "duskholm:glimmerhen",
@@ -65,9 +73,8 @@
         "maxCount": 3
       }
     ],
-    "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.7
+  "spawn_costs": {}
 }

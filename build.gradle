@@ -1,20 +1,74 @@
+def javaVersion = project.java_version as int
+
 subprojects {
-	apply plugin: 'java'
-
-	group = rootProject.mod_group
 	version = rootProject.mod_version
+	group = rootProject.mod_group
 
-	java {
-		toolchain.languageVersion = JavaLanguageVersion.of(rootProject.java_version as int)
-		withSourcesJar()
+	plugins.withId('java') {
+		base {
+			archivesName = "duskholm-${project.name}-${project.minecraft_version}"
+		}
+
+		java {
+			toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+			withSourcesJar()
+		}
+
+		sourceSets {
+			main {
+				java.srcDir(rootProject.file('common/src/main/java'))
+				resources.srcDir(rootProject.file('common/src/main/resources'))
+			}
+			test {
+				java.srcDir(rootProject.file('common/src/test/java'))
+			}
+		}
+
+		tasks.withType(JavaCompile).configureEach {
+			options.encoding = 'UTF-8'
+			options.release = javaVersion
+		}
+
+		dependencies {
+			testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+			testImplementation 'org.junit.jupiter:junit-jupiter'
+			testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+		}
+
+		test {
+			useJUnitPlatform()
+		}
+
+		jar {
+			from(rootProject.file('LICENSE')) {
+				rename { "${it}_duskholm" }
+			}
+		}
 	}
+}
 
-	tasks.withType(JavaCompile).configureEach {
-		options.encoding = 'UTF-8'
-		options.release = rootProject.java_version as int
+def forgeBuild = tasks.register("forgeBuild", Exec) {
+	group = "build"
+	description = "Builds the Forge jar with its own Gradle build in forge/."
+	workingDir = file("forge")
+	commandLine = ["./gradlew", "build", "--no-daemon", "-q"]
+	environment("JAVA_HOME", System.getProperty("java.home"))
+}
+
+def distVersion = project.minecraft_version
+def distModVersion = project.mod_version
+tasks.register("dist", Sync) {
+	group = "build"
+	description = "Builds every loader's jar into the shared dist folder."
+	dependsOn(":fabric:assemble", forgeBuild)
+	from("fabric/build/libs") {
+		include("duskholm-fabric-${distVersion}-${distModVersion}.jar")
 	}
-
-	repositories {
-		mavenCentral()
+	from("forge/build/libs") {
+		include("duskholm-forge-${distVersion}-${distModVersion}.jar")
+	}
+	into(rootProject.file("../../../dist"))
+	preserve {
+		include("**")
 	}
 }

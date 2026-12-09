@@ -87,10 +87,11 @@ public class DuskSovereignEntity extends Monster {
 	@Override
 	protected void customServerAiStep() {
 		super.customServerAiStep();
-		bossEvent.setProgress(getHealth() / getMaxHealth());
-		if (!(level() instanceof ServerLevel serverLevel) || getTarget() == null) {
+		bossEvent.setPercent(getHealth() / getMaxHealth());
+		if (!(level instanceof ServerLevel) || getTarget() == null) {
 			return;
 		}
+		ServerLevel serverLevel = (ServerLevel) level;
 		boolean enraged = getHealth() < getMaxHealth() * 0.5F;
 		bossEvent.setColor(enraged ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.PURPLE);
 		if (!enraged) {
@@ -107,7 +108,7 @@ public class DuskSovereignEntity extends Monster {
 			ShadeEntity shade = ModEntities.SHADE.get().create(serverLevel);
 			if (shade != null) {
 				shade.moveTo(getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, random.nextFloat() * 360.0F, 0.0F);
-				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
 				shade.setTarget(getTarget());
 				serverLevel.addFreshEntity(shade);
 			}
@@ -117,23 +118,23 @@ public class DuskSovereignEntity extends Monster {
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		if (level() instanceof ServerLevel serverLevel) {
-			DuskholmSavedData.get(serverLevel.getServer()).markBossDefeated();
+		if (level instanceof ServerLevel) {
+			DuskholmSavedData.get(((ServerLevel) level).getServer()).markBossDefeated();
 		}
 	}
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.WARDEN_AMBIENT;
+		return SoundEvents.WITHER_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.WARDEN_HURT;
+		return SoundEvents.WITHER_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.WARDEN_DEATH;
+		return SoundEvents.WITHER_DEATH;
 	}
 }

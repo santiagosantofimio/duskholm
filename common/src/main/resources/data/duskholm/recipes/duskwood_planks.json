@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "duskholm:duskwood_logs"
+    }
+  ],
+  "result": {
+    "item": "duskholm:duskwood_planks",
+    "count": 4
+  }
+}

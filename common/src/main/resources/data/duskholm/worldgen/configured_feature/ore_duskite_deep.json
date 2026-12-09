@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:decorated",
+  "config": {
+    "feature": {
+      "type": "minecraft:decorated",
+      "config": {
+        "feature": {
+          "type": "minecraft:decorated",
+          "config": {
+            "feature": {
+              "type": "minecraft:ore",
+              "config": {
+                "target": {
+                  "predicate_type": "minecraft:block_match",
+                  "block": "duskholm:dusk_stone"
+                },
+                "state": {
+                  "Name": "duskholm:deepslate_duskite_ore"
+                },
+                "size": 8
+              }
+            },
+            "decorator": {
+              "type": "minecraft:range",
+              "config": {
+                "bottom_offset": 0,
+                "top_offset": 88,
+                "maximum": 128
+              }
+            }
+          }
+        },
+        "decorator": {
+          "type": "minecraft:square",
+          "config": {}
+        }
+      }
+    },
+    "decorator": {
+      "type": "minecraft:count",
+      "config": {
+        "count": 8
+      }
+    }
+  }
+}

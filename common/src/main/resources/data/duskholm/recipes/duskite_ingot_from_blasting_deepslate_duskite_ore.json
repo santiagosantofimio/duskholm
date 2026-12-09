@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "duskite_ingot",
+  "ingredient": {
+    "item": "duskholm:deepslate_duskite_ore"
+  },
+  "result": {
+    "item": "duskholm:duskite_ingot"
+  }
+}

@@ -9,7 +9,20 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 
-public record PortalShape(Direction.Axis axis, BlockPos bottomLeft, int width, int height) {
+public final class PortalShape {
+
+	private final Direction.Axis axis;
+	private final BlockPos bottomLeft;
+	private final int width;
+	private final int height;
+
+	public PortalShape(Direction.Axis axis, BlockPos bottomLeft, int width, int height) {
+		this.axis = axis;
+		this.bottomLeft = bottomLeft;
+		this.width = width;
+		this.height = height;
+	}
+
 
 	private static final int MIN_WIDTH = 2;
 	private static final int MIN_HEIGHT = 3;
