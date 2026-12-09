@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.block;
 
+import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
 import dev.santiagosantofimio.duskholm.world.DuskPortalTravel;
 import net.minecraft.core.BlockPos;
@@ -77,7 +78,7 @@ public class DuskPortalBlock extends Block implements Portal {
 	@Override
 	public int getPortalTransitionTime(ServerLevel level, Entity entity) {
 		if (entity instanceof Player player) {
-			return player.getAbilities().invulnerable ? 1 : 40;
+			return player.getAbilities().invulnerable ? 1 : DuskholmConfig.get().portalTransitionTicks();
 		}
 		return 0;
 	}

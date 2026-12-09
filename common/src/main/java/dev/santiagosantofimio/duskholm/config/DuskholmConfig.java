@@ -1,0 +1,120 @@
+package dev.santiagosantofimio.duskholm.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import dev.santiagosantofimio.duskholm.platform.Platforms;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public final class DuskholmConfig {
+
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Map<String, Number> DEFAULTS = new LinkedHashMap<>();
+	private static DuskholmConfig current;
+
+	static {
+		DEFAULTS.put("portalTransitionTicks", 40);
+		DEFAULTS.put("portalLookupRadius", 16);
+		DEFAULTS.put("portalSearchRadius", 32);
+		DEFAULTS.put("shadeDamage", 4.0);
+		DEFAULTS.put("gloomhornDamage", 4.0);
+		DEFAULTS.put("bossHealth", 300.0);
+		DEFAULTS.put("bossDamage", 10.0);
+		DEFAULTS.put("bossShadeCap", 4);
+		DEFAULTS.put("bossSummonIntervalTicks", 200);
+	}
+
+	private final Map<String, Number> values;
+
+	private DuskholmConfig(Map<String, Number> values) {
+		this.values = values;
+	}
+
+	public static DuskholmConfig get() {
+		if (current == null) {
+			reload();
+		}
+		return current;
+	}
+
+	public static void reload() {
+		Map<String, Number> merged = new LinkedHashMap<>(DEFAULTS);
+		Path file = Platforms.get().configDirectory().resolve("duskholm.json");
+		JsonObject root = new JsonObject();
+		if (Files.exists(file)) {
+			try (Reader reader = Files.newBufferedReader(file)) {
+				JsonElement parsed = JsonParser.parseReader(reader);
+				if (parsed.isJsonObject()) {
+					root = parsed.getAsJsonObject();
+				}
+			} catch (IOException | RuntimeException ignored) {
+				root = new JsonObject();
+			}
+		}
+		boolean changed = false;
+		for (Map.Entry<String, Number> entry : DEFAULTS.entrySet()) {
+			JsonElement element = root.get(entry.getKey());
+			if (element != null && element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber()) {
+				merged.put(entry.getKey(), element.getAsNumber());
+			} else {
+				root.addProperty(entry.getKey(), entry.getValue());
+				changed = true;
+			}
+		}
+		if (changed || !Files.exists(file)) {
+			try {
+				Files.createDirectories(file.getParent());
+				try (Writer writer = Files.newBufferedWriter(file)) {
+					GSON.toJson(root, writer);
+				}
+			} catch (IOException ignored) {
+				changed = false;
+			}
+		}
+		current = new DuskholmConfig(merged);
+	}
+
+	public int portalTransitionTicks() {
+		return Math.max(1, values.get("portalTransitionTicks").intValue());
+	}
+
+	public int portalLookupRadius() {
+		return Math.max(1, values.get("portalLookupRadius").intValue());
+	}
+
+	public int portalSearchRadius() {
+		return Math.max(4, values.get("portalSearchRadius").intValue());
+	}
+
+	public double shadeDamage() {
+		return values.get("shadeDamage").doubleValue();
+	}
+
+	public double gloomhornDamage() {
+		return values.get("gloomhornDamage").doubleValue();
+	}
+
+	public double bossHealth() {
+		return Math.max(1.0, values.get("bossHealth").doubleValue());
+	}
+
+	public double bossDamage() {
+		return values.get("bossDamage").doubleValue();
+	}
+
+	public int bossShadeCap() {
+		return values.get("bossShadeCap").intValue();
+	}
+
+	public int bossSummonIntervalTicks() {
+		return Math.max(20, values.get("bossSummonIntervalTicks").intValue());
+	}
+}

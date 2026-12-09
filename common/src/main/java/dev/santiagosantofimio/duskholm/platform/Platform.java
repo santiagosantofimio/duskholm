@@ -1,11 +1,20 @@
 package dev.santiagosantofimio.duskholm.platform;
 
+import java.nio.file.Path;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public interface Platform {
 
@@ -16,4 +25,13 @@ public interface Platform {
 	Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory);
 
 	Supplier<Holder<ArmorMaterial>> registerArmorMaterial(String name, Supplier<ArmorMaterial> factory);
+
+	<T extends Entity> Supplier<EntityType<T>> registerEntityType(String name, Supplier<EntityType<T>> factory);
+
+	<T extends LivingEntity> void registerAttributes(Supplier<EntityType<T>> type, Supplier<AttributeSupplier.Builder> attributes);
+
+	<T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacementType placement,
+			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate);
+
+	Path configDirectory();
 }

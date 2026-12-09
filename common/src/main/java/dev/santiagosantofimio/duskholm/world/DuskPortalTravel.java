@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.world;
 
 import dev.santiagosantofimio.duskholm.block.DuskPortalBlock;
+import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -16,8 +17,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class DuskPortalTravel {
 
-	private static final int LOOKUP_RADIUS = 16;
-	private static final int SEARCH_RADIUS = 32;
 	private static final int SEARCH_STEP = 4;
 	private static final int FALLBACK_DUSKHOLM_Y = 110;
 	private static final int DUSKHOLM_TOP = 180;
@@ -46,7 +45,7 @@ public final class DuskPortalTravel {
 			return exitBesidePortal(target, existing.get());
 		}
 		DestinationSearch.Spot spot = DestinationSearch
-				.find(new LevelProbe(target, scanColumn), origin.getX(), origin.getZ(), SEARCH_RADIUS, SEARCH_STEP)
+				.find(new LevelProbe(target, scanColumn), origin.getX(), origin.getZ(), DuskholmConfig.get().portalSearchRadius(), SEARCH_STEP)
 				.orElseGet(() -> fallbackSpot(target, scanColumn, origin));
 		buildPortal(target, spot);
 		return new Vec3(spot.x() + 1.0, spot.y(), spot.z() + 1.5);
@@ -56,8 +55,8 @@ public final class DuskPortalTravel {
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 		BlockPos best = null;
 		double bestDistance = Double.MAX_VALUE;
-		for (int dx = -LOOKUP_RADIUS; dx <= LOOKUP_RADIUS; dx++) {
-			for (int dz = -LOOKUP_RADIUS; dz <= LOOKUP_RADIUS; dz++) {
+		for (int dx = -DuskholmConfig.get().portalLookupRadius(); dx <= DuskholmConfig.get().portalLookupRadius(); dx++) {
+			for (int dz = -DuskholmConfig.get().portalLookupRadius(); dz <= DuskholmConfig.get().portalLookupRadius(); dz++) {
 				int x = origin.getX() + dx;
 				int z = origin.getZ() + dz;
 				if (!level.getWorldBorder().isWithinBounds(x, z)) {

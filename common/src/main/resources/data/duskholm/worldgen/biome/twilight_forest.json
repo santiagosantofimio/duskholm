@@ -43,9 +43,23 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "duskholm:glimmerhen",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "duskholm:shade",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

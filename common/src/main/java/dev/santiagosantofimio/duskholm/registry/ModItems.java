@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
@@ -43,6 +45,11 @@ public final class ModItems {
 	public static Supplier<Item> DUSKITE_CHESTPLATE;
 	public static Supplier<Item> DUSKITE_LEGGINGS;
 	public static Supplier<Item> DUSKITE_BOOTS;
+	public static Supplier<Item> HEART_OF_DUSK;
+	public static Supplier<Item> GLIMMERHEN_SPAWN_EGG;
+	public static Supplier<Item> GLOOMHORN_SPAWN_EGG;
+	public static Supplier<Item> SHADE_SPAWN_EGG;
+	public static Supplier<Item> DUSK_SOVEREIGN_SPAWN_EGG;
 
 	private ModItems() {
 	}
@@ -92,5 +99,14 @@ public final class ModItems {
 		DUSKITE_CHESTPLATE = armor("duskite_chestplate", ArmorItem.Type.CHESTPLATE);
 		DUSKITE_LEGGINGS = armor("duskite_leggings", ArmorItem.Type.LEGGINGS);
 		DUSKITE_BOOTS = armor("duskite_boots", ArmorItem.Type.BOOTS);
+		HEART_OF_DUSK = item("heart_of_dusk", () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
+		GLIMMERHEN_SPAWN_EGG = item("glimmerhen_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.GLIMMERHEN.get(), 0x6A3FA0, 0x7DE0FF, new Item.Properties()));
+		GLOOMHORN_SPAWN_EGG = item("gloomhorn_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.GLOOMHORN.get(), 0x3A2A5E, 0xB59CF0, new Item.Properties()));
+		SHADE_SPAWN_EGG = item("shade_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.SHADE.get(), 0x1B1440, 0x9F6AE0, new Item.Properties()));
+		DUSK_SOVEREIGN_SPAWN_EGG = item("dusk_sovereign_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.DUSK_SOVEREIGN.get(), 0x0E0A24, 0xFF5CA8, new Item.Properties()));
 	}
 }

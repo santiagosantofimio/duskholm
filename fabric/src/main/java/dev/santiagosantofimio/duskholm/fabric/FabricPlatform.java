@@ -2,10 +2,21 @@ package dev.santiagosantofimio.duskholm.fabric;
 
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
+import java.nio.file.Path;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -36,5 +47,28 @@ public final class FabricPlatform implements Platform {
 		Holder<ArmorMaterial> holder = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, DuskholmMod.id(name),
 				factory.get());
 		return () -> holder;
+	}
+
+	@Override
+	public <T extends Entity> Supplier<EntityType<T>> registerEntityType(String name, Supplier<EntityType<T>> factory) {
+		EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, DuskholmMod.id(name), factory.get());
+		return () -> type;
+	}
+
+	@Override
+	public <T extends LivingEntity> void registerAttributes(Supplier<EntityType<T>> type,
+			Supplier<AttributeSupplier.Builder> attributes) {
+		FabricDefaultAttributeRegistry.register(type.get(), attributes.get());
+	}
+
+	@Override
+	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacementType placement,
+			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
+		SpawnPlacements.register(type.get(), placement, heightmap, predicate);
+	}
+
+	@Override
+	public Path configDirectory() {
+		return FabricLoader.getInstance().getConfigDir();
 	}
 }
