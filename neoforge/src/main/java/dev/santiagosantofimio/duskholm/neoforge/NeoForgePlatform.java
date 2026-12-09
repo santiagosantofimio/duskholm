@@ -15,7 +15,9 @@ import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.minecraft.core.registries.Registries;
@@ -34,6 +36,7 @@ public final class NeoForgePlatform implements Platform {
 
 	private final DeferredRegister<EntityType<?>> entityTypes = DeferredRegister.create(Registries.ENTITY_TYPE,
 			DuskholmMod.MOD_ID);
+	private final List<Consumer<BuildCreativeModeTabContentsEvent>> tabContents = new ArrayList<>();
 	private final List<Consumer<EntityAttributeCreationEvent>> attributeHandlers = new ArrayList<>();
 	private final List<Consumer<RegisterSpawnPlacementsEvent>> placementHandlers = new ArrayList<>();
 
@@ -43,6 +46,7 @@ public final class NeoForgePlatform implements Platform {
 		tabs.register(bus);
 		entityTypes.register(bus);
 		bus.addListener(this::onAttributes);
+		bus.addListener((BuildCreativeModeTabContentsEvent event) -> tabContents.forEach(handler -> handler.accept(event)));
 		bus.addListener(this::onPlacements);
 	}
 
@@ -57,7 +61,14 @@ public final class NeoForgePlatform implements Platform {
 	}
 
 	@Override
-	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory) {
+	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory,
+			Supplier<List<Item>> contents) {
+		ResourceKey<CreativeModeTab> key = ResourceKey.create(Registries.CREATIVE_MODE_TAB, DuskholmMod.id(name));
+		tabContents.add(event -> {
+			if (event.getTabKey().equals(key)) {
+				contents.get().forEach(event::accept);
+			}
+		});
 		return tabs.register(name, factory);
 	}
 

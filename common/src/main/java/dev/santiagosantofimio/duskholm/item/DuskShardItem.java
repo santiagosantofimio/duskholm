@@ -53,7 +53,7 @@ public class DuskShardItem extends Item {
 
 	private static void notify(Player player, String key) {
 		if (player != null) {
-			player.displayClientMessage(Component.translatable(key), true);
+			player.sendOverlayMessage(Component.translatable(key));
 		}
 	}
 }

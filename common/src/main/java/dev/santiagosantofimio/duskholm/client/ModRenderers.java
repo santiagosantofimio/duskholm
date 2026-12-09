@@ -7,6 +7,7 @@ import dev.santiagosantofimio.duskholm.entity.GlimmerhenEntity;
 import dev.santiagosantofimio.duskholm.entity.GloomhornEntity;
 import dev.santiagosantofimio.duskholm.entity.ShadeEntity;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
+import net.minecraft.client.model.animal.chicken.AdultChickenModel;
 import net.minecraft.client.model.animal.chicken.ChickenModel;
 import net.minecraft.client.model.animal.cow.CowModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -39,7 +40,7 @@ public final class ModRenderers {
 	private static final class GlimmerhenRenderer extends MobRenderer<GlimmerhenEntity, ChickenRenderState, ChickenModel> {
 
 		private GlimmerhenRenderer(EntityRendererProvider.Context context) {
-			super(context, new ChickenModel(context.bakeLayer(ModelLayers.CHICKEN)), 0.3F);
+			super(context, new AdultChickenModel(context.bakeLayer(ModelLayers.CHICKEN)), 0.3F);
 		}
 
 		@Override

@@ -3,6 +3,7 @@ package dev.santiagosantofimio.duskholm.entity;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.world.DuskholmSavedData;
+import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.Level;
 
 public class DuskSovereignEntity extends Monster {
 
-	private final ServerBossEvent bossEvent = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.PURPLE,
+	private final ServerBossEvent bossEvent = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), BossEvent.BossBarColor.PURPLE,
 			BossEvent.BossBarOverlay.PROGRESS);
 	private int summonCooldown = 200;
 

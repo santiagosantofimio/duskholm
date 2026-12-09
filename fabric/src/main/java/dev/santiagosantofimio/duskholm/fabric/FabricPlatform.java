@@ -3,6 +3,10 @@ package dev.santiagosantofimio.duskholm.fabric;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
+import java.util.List;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
@@ -35,8 +39,11 @@ public final class FabricPlatform implements Platform {
 	}
 
 	@Override
-	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory) {
+	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory,
+			Supplier<List<Item>> contents) {
 		CreativeModeTab tab = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, DuskholmMod.id(name), factory.get());
+		CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, DuskholmMod.id(name)))
+				.register(entries -> contents.get().forEach(entries::accept));
 		return () -> tab;
 	}
 

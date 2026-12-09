@@ -38,17 +38,17 @@ public class GlimmerhenEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.CHICKEN_AMBIENT;
+		return SoundEvents.PARROT_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.CHICKEN_HURT;
+		return SoundEvents.BAT_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.CHICKEN_DEATH;
+		return SoundEvents.BAT_DEATH;
 	}
 
 	@Override

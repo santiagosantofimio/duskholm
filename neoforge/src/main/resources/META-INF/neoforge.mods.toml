@@ -13,13 +13,13 @@ authors = "Santiago Santofimio"
 [[dependencies.duskholm]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.11,)"
+versionRange = "[26.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.duskholm]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,1.22)"
+versionRange = "[26.1.2,26.2)"
 ordering = "NONE"
 side = "BOTH"

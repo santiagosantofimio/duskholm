@@ -17,9 +17,6 @@ public final class ModTabs {
 		MAIN = Platforms.get().registerCreativeTab("main", () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
 				.title(Component.translatable("itemGroup.duskholm"))
 				.icon(() -> new ItemStack(ModItems.DUSK_SHARD.get()))
-				.displayItems((parameters, output) -> {
-					ModItems.ALL.forEach(item -> output.accept(item.get()));
-				})
-				.build());
+				.build(), () -> ModItems.ALL.stream().map(Supplier::get).toList());
 	}
 }

@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.world;
 
 import com.mojang.serialization.Codec;
+import dev.santiagosantofimio.duskholm.DuskholmMod;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.datafix.DataFixTypes;
@@ -13,7 +14,7 @@ public class DuskholmSavedData extends SavedData {
 			.group(Codec.INT.optionalFieldOf("bossDefeatedCount", 0).forGetter(DuskholmSavedData::bossDefeatedCount))
 			.apply(instance, DuskholmSavedData::new));
 
-	private static final SavedDataType<DuskholmSavedData> TYPE = new SavedDataType<>("duskholm", DuskholmSavedData::new,
+	private static final SavedDataType<DuskholmSavedData> TYPE = new SavedDataType<>(DuskholmMod.id("duskholm"), DuskholmSavedData::new,
 			CODEC, DataFixTypes.LEVEL);
 
 	private int bossDefeatedCount;

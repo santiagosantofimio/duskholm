@@ -44,16 +44,16 @@ public class GloomhornEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.COW_AMBIENT;
+		return SoundEvents.SHEEP_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.COW_HURT;
+		return SoundEvents.SHEEP_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.COW_DEATH;
+		return SoundEvents.SHEEP_DEATH;
 	}
 }

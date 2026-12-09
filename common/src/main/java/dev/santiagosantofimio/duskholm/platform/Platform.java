@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.platform;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -20,7 +21,8 @@ public interface Platform {
 
 	Supplier<Item> registerItem(String name, Supplier<Item> factory);
 
-	Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory);
+	Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory,
+			Supplier<List<Item>> contents);
 
 	<T extends Entity> Supplier<EntityType<T>> registerEntityType(String name, Supplier<EntityType<T>> factory);
 
