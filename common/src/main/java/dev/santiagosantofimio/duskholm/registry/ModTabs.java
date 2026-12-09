@@ -18,8 +18,7 @@ public final class ModTabs {
 				.title(Component.translatable("itemGroup.duskholm"))
 				.icon(() -> new ItemStack(ModItems.DUSK_SHARD.get()))
 				.displayItems((parameters, output) -> {
-					output.accept(ModItems.DUSK_SHARD.get());
-					output.accept(ModItems.PORTAL_FRAME.get());
+					ModItems.ALL.forEach(item -> output.accept(item.get()));
 				})
 				.build());
 	}

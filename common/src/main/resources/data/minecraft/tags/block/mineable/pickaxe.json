@@ -1,1 +1,10 @@
-{ "values": ["duskholm:portal_frame"] }
+{
+  "values": [
+    "duskholm:portal_frame",
+    "duskholm:dusk_stone",
+    "duskholm:dusk_crystal_block",
+    "duskholm:duskite_ore",
+    "duskholm:deepslate_duskite_ore",
+    "duskholm:duskite_block"
+  ]
+}

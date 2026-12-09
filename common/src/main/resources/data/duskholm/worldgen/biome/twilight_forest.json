@@ -7,9 +7,37 @@
     "grass_color": 8214742,
     "sky_color": 6963104,
     "water_color": 4931471,
-    "water_fog_color": 1774656
+    "water_fog_color": 1774656,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.004
+    }
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "duskholm:ore_duskite"
+    ],
+    [],
+    [],
+    [
+      "duskholm:duskwood_tree",
+      "duskholm:glow_bloom_patch"
+    ]
+  ],
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
