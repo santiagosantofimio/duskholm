@@ -1,6 +1,5 @@
 package dev.santiagosantofimio.duskholm.registry;
 
-import dev.santiagosantofimio.duskholm.item.DuskShardItem;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.ArrayList;
@@ -23,7 +22,8 @@ public final class ModItems {
 	public static final List<Supplier<Item>> ALL = new ArrayList<>();
 
 	public static Supplier<Item> DUSK_SHARD;
-	public static Supplier<Item> PORTAL_FRAME;
+	public static Supplier<Item> STAR_ALTAR;
+	public static Supplier<Item> CONSTELLATION_PILLAR;
 	public static Supplier<Item> DUSK_STONE;
 	public static Supplier<Item> DUSK_SOIL;
 	public static Supplier<Item> DUSKWOOD_LOG;
@@ -71,8 +71,9 @@ public final class ModItems {
 
 	public static void register() {
 		DuskiteTier tier = DuskiteTier.INSTANCE;
-		DUSK_SHARD = item("dusk_shard", () -> new DuskShardItem(new Item.Properties().stacksTo(16)));
-		PORTAL_FRAME = blockItem("portal_frame", ModBlocks.PORTAL_FRAME);
+		DUSK_SHARD = item("dusk_shard", () -> new Item(new Item.Properties().stacksTo(16)));
+		STAR_ALTAR = blockItem("star_altar", ModBlocks.STAR_ALTAR);
+		CONSTELLATION_PILLAR = blockItem("constellation_pillar", ModBlocks.CONSTELLATION_PILLAR);
 		DUSK_STONE = blockItem("dusk_stone", ModBlocks.DUSK_STONE);
 		DUSK_SOIL = blockItem("dusk_soil", ModBlocks.DUSK_SOIL);
 		DUSKWOOD_LOG = blockItem("duskwood_log", ModBlocks.DUSKWOOD_LOG);

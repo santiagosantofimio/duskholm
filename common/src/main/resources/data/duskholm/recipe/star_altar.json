@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DAD",
+    "ALA",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "item": "duskholm:dusk_shard"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "L": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "duskholm:star_altar",
+    "count": 1
+  }
+}
