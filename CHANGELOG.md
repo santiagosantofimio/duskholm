@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- The portal is replaced by the Star Altar: craft a Star Altar and four Constellation Pillars, charge each pillar with a Dusk Shard, and stand on the altar under the open night sky to rise into Duskholm.
+- Duskholm arrival altar is permanent and always lets you return.
+- Pillars discharge after each trip from the Overworld.
+
 ## 1.0.0
 
 - New dimension with floating islands and a safe two-way portal.

@@ -1,11 +1,7 @@
 {
   "biome.duskholm.twilight_forest": "Twilight Forest",
-  "block.duskholm.portal_frame": "Duskholm Portal Frame",
-  "block.duskholm.dusk_portal": "Duskholm Portal",
   "item.duskholm.dusk_shard": "Dusk Shard",
   "itemGroup.duskholm": "Duskholm",
-  "message.duskholm.portal_invalid": "The frame must be a closed rectangle of Portal Frame blocks, at least 2 wide and 3 tall inside.",
-  "message.duskholm.portal_wrong_dimension": "This portal only works in the Overworld and in Duskholm.",
   "biome.duskholm.crystal_plain": "Crystal Plain",
   "biome.duskholm.spectral_swamp": "Spectral Swamp",
   "block.duskholm.dusk_stone": "Dusk Stone",
@@ -41,7 +37,7 @@
   "command.duskholm.reload": "Duskholm config reloaded",
   "command.duskholm.status": "Dusk Sovereign defeated %s time(s) in this world",
   "advancement.duskholm.root.title": "Into the Dusk",
-  "advancement.duskholm.root.description": "Enter Duskholm",
+  "advancement.duskholm.root.description": "Charge a Star Altar under the night sky and rise into Duskholm",
   "advancement.duskholm.duskite.title": "Twilight Metal",
   "advancement.duskholm.duskite.description": "Smelt a duskite ingot",
   "advancement.duskholm.shade.title": "Chasing Shadows",
@@ -52,5 +48,11 @@
   "advancement.duskholm.sovereign.description": "Defeat the Dusk Sovereign",
   "tag.item.duskholm.duskite_repair": "Duskite Repair Materials",
   "tag.item.duskholm.duskwood_logs": "Duskwood Logs",
-  "tag.block.duskholm.duskwood_logs": "Duskwood Logs"
+  "tag.block.duskholm.duskwood_logs": "Duskwood Logs",
+  "block.duskholm.star_altar": "Star Altar",
+  "block.duskholm.constellation_pillar": "Constellation Pillar",
+  "message.duskholm.altar_needs_pillars": "Charge the four Constellation Pillars with Dusk Shards.",
+  "message.duskholm.altar_needs_night": "The stars answer only at night.",
+  "message.duskholm.altar_needs_sky": "The altar needs an open sky above it.",
+  "message.duskholm.altar_wrong_dimension": "This altar only works in the Overworld and in Duskholm."
 }
