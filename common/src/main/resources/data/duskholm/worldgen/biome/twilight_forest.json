@@ -1,26 +1,6 @@
 {
-  "carvers": {},
+  "carvers": [],
   "downfall": 0.6,
-  "effects": {
-    "fog_color": 3811934,
-    "foliage_color": 8214742,
-    "grass_color": 8214742,
-    "sky_color": 6963104,
-    "water_color": 4931471,
-    "water_fog_color": 1774656,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:spore_blossom_air"
-      },
-      "probability": 0.004
-    }
-  },
   "features": [
     [],
     [],
@@ -64,5 +44,31 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.5,
+  "effects": {
+    "foliage_color": "#7d58d6",
+    "grass_color": "#7d58d6",
+    "water_color": "#4b3f8f"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#6a3fa0",
+    "minecraft:visual/fog_color": "#3a2a5e",
+    "minecraft:visual/water_fog_color": "#1b1440",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:spore_blossom_air"
+        },
+        "probability": 0.004
+      }
+    ]
+  }
 }

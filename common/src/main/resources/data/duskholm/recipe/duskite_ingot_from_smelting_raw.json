@@ -4,9 +4,7 @@
   "cookingtime": 200,
   "experience": 1.0,
   "group": "duskite_ingot",
-  "ingredient": {
-    "item": "duskholm:raw_duskite"
-  },
+  "ingredient": "duskholm:raw_duskite",
   "result": {
     "id": "duskholm:duskite_ingot"
   }

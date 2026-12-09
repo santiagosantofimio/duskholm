@@ -49,5 +49,8 @@
   "advancement.duskholm.geared.title": "Dusk-Forged",
   "advancement.duskholm.geared.description": "Craft a duskite chestplate",
   "advancement.duskholm.sovereign.title": "Dusk Sovereign",
-  "advancement.duskholm.sovereign.description": "Defeat the Dusk Sovereign"
+  "advancement.duskholm.sovereign.description": "Defeat the Dusk Sovereign",
+  "tag.item.duskholm.duskite_repair": "Duskite Repair Materials",
+  "tag.item.duskholm.duskwood_logs": "Duskwood Logs",
+  "tag.block.duskholm.duskwood_logs": "Duskwood Logs"
 }

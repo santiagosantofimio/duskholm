@@ -1,10 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "pattern": ["DDD", "DAD", "DDD"],
+  "pattern": [
+    "DDD",
+    "DAD",
+    "DDD"
+  ],
   "key": {
-    "D": { "item": "minecraft:polished_deepslate" },
-    "A": { "item": "minecraft:amethyst_shard" }
+    "D": "minecraft:polished_deepslate",
+    "A": "minecraft:amethyst_shard"
   },
-  "result": { "id": "duskholm:portal_frame", "count": 4 }
+  "result": {
+    "id": "duskholm:portal_frame",
+    "count": 4
+  }
 }

@@ -28,7 +28,7 @@ public class DuskShardItem extends Item {
 		if (!level.getBlockState(clicked).is(ModBlocks.PORTAL_FRAME.get())) {
 			return InteractionResult.PASS;
 		}
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		Player player = context.getPlayer();

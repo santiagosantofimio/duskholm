@@ -1,46 +1,18 @@
 package dev.santiagosantofimio.duskholm.item;
 
-import dev.santiagosantofimio.duskholm.registry.ModItems;
+import dev.santiagosantofimio.duskholm.DuskholmMod;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 
-public final class DuskiteTier implements Tier {
+public final class DuskiteTier {
 
-	public static final DuskiteTier INSTANCE = new DuskiteTier();
+	public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, DuskholmMod.id("duskite_repair"));
+	public static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1100, 8.0F, 3.0F,
+			12, REPAIR);
 
 	private DuskiteTier() {
-	}
-
-	@Override
-	public int getUses() {
-		return 1100;
-	}
-
-	@Override
-	public float getSpeed() {
-		return 8.0F;
-	}
-
-	@Override
-	public float getAttackDamageBonus() {
-		return 3.0F;
-	}
-
-	@Override
-	public TagKey<Block> getIncorrectBlocksForDrops() {
-		return BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
-	}
-
-	@Override
-	public int getEnchantmentValue() {
-		return 12;
-	}
-
-	@Override
-	public Ingredient getRepairIngredient() {
-		return Ingredient.of(ModItems.DUSKITE_INGOT.get());
 	}
 }

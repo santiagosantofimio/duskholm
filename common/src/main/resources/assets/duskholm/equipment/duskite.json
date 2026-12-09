@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "duskholm:duskite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "duskholm:duskite"
+      }
+    ]
+  }
+}

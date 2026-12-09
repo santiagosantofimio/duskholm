@@ -52,7 +52,7 @@ public class GlimmerhenEntity extends PathfinderMob {
 	}
 
 	@Override
-	public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+	public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
 		return false;
 	}
 }

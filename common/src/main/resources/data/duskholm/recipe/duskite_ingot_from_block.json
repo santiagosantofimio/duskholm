@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "duskholm:duskite_block"
-    }
+    "duskholm:duskite_block"
   ],
   "result": {
     "id": "duskholm:duskite_ingot",

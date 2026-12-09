@@ -8,4 +8,4 @@
 - Creatures: Glimmerhen, Gloomhorn, Shade.
 - Ruins, boss fortress and the Dusk Sovereign boss.
 - Config file, reload and status commands, advancements.
-- Fabric and NeoForge for Minecraft 1.21.1.
+- Fabric and NeoForge for Minecraft 1.21.1 and 1.21.11.

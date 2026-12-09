@@ -1,35 +1,36 @@
 package dev.santiagosantofimio.duskholm.registry;
 
 import dev.santiagosantofimio.duskholm.DuskholmMod;
-import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
-import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class ModArmorMaterials {
 
-	public static Supplier<Holder<ArmorMaterial>> DUSKITE;
+	public static final TagKey<Item> DUSKITE_REPAIR = TagKey.create(Registries.ITEM, DuskholmMod.id("duskite_repair"));
+	public static final ResourceKey<EquipmentAsset> DUSKITE_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID,
+			DuskholmMod.id("duskite"));
+	public static final ArmorMaterial DUSKITE = new ArmorMaterial(35, defense(), 12, SoundEvents.ARMOR_EQUIP_DIAMOND,
+			2.0F, 0.0F, DUSKITE_REPAIR, DUSKITE_ASSET);
 
 	private ModArmorMaterials() {
 	}
 
-	public static void register() {
-		DUSKITE = Platforms.get().registerArmorMaterial("duskite", () -> {
-			Map<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
-			defense.put(ArmorItem.Type.BOOTS, 3);
-			defense.put(ArmorItem.Type.LEGGINGS, 6);
-			defense.put(ArmorItem.Type.CHESTPLATE, 8);
-			defense.put(ArmorItem.Type.HELMET, 3);
-			defense.put(ArmorItem.Type.BODY, 11);
-			return new ArmorMaterial(defense, 12, SoundEvents.ARMOR_EQUIP_DIAMOND,
-					() -> Ingredient.of(ModItems.DUSKITE_INGOT.get()),
-					List.of(new ArmorMaterial.Layer(DuskholmMod.id("duskite"))), 2.0F, 0.0F);
-		});
+	private static Map<ArmorType, Integer> defense() {
+		Map<ArmorType, Integer> defense = new EnumMap<>(ArmorType.class);
+		defense.put(ArmorType.BOOTS, 3);
+		defense.put(ArmorType.LEGGINGS, 6);
+		defense.put(ArmorType.CHESTPLATE, 8);
+		defense.put(ArmorType.HELMET, 3);
+		defense.put(ArmorType.BODY, 11);
+		return defense;
 	}
 }

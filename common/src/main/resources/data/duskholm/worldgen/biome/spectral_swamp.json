@@ -1,26 +1,6 @@
 {
-  "carvers": {},
+  "carvers": [],
   "downfall": 0.9,
-  "effects": {
-    "fog_color": 3033660,
-    "foliage_color": 5143132,
-    "grass_color": 7315578,
-    "sky_color": 4861560,
-    "water_color": 4094568,
-    "water_fog_color": 1321509,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "particle": {
-      "options": {
-        "type": "minecraft:white_ash"
-      },
-      "probability": 0.004
-    }
-  },
   "features": [
     [],
     [],
@@ -66,5 +46,31 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.4
+  "temperature": 0.4,
+  "effects": {
+    "foliage_color": "#4e7a5c",
+    "grass_color": "#6fa07a",
+    "water_color": "#3e7a68"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#4a2e78",
+    "minecraft:visual/fog_color": "#2e4a3c",
+    "minecraft:visual/water_fog_color": "#142a25",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.004
+      }
+    ]
+  }
 }

@@ -49,5 +49,8 @@
   "advancement.duskholm.geared.title": "Forjado en el crepúsculo",
   "advancement.duskholm.geared.description": "Fabrica un peto de duskita",
   "advancement.duskholm.sovereign.title": "Soberano del Crepúsculo",
-  "advancement.duskholm.sovereign.description": "Derrota al Soberano del Crepúsculo"
+  "advancement.duskholm.sovereign.description": "Derrota al Soberano del Crepúsculo",
+  "tag.item.duskholm.duskite_repair": "Materiales de reparación de duskita",
+  "tag.item.duskholm.duskwood_logs": "Troncos de duskwood",
+  "tag.block.duskholm.duskwood_logs": "Troncos de duskwood"
 }

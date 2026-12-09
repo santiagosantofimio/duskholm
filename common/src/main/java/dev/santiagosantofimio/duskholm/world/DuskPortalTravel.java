@@ -12,7 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 public final class DuskPortalTravel {
@@ -25,7 +25,7 @@ public final class DuskPortalTravel {
 	private DuskPortalTravel() {
 	}
 
-	public static DimensionTransition destination(ServerLevel source, Entity entity) {
+	public static TeleportTransition destination(ServerLevel source, Entity entity) {
 		ServerLevel target = source.getServer().getLevel(DuskholmDimensions.counterpart(source.dimension()));
 		if (target == null) {
 			return null;
@@ -33,10 +33,10 @@ public final class DuskPortalTravel {
 		return travelTo(target, target.dimension().equals(DuskholmDimensions.DUSKHOLM), entity);
 	}
 
-	public static DimensionTransition travelTo(ServerLevel target, boolean scanColumn, Entity entity) {
+	public static TeleportTransition travelTo(ServerLevel target, boolean scanColumn, Entity entity) {
 		Vec3 exit = resolveExit(target, scanColumn, entity.blockPosition());
-		return new DimensionTransition(target, exit, Vec3.ZERO, entity.getYRot(), entity.getXRot(),
-				DimensionTransition.DO_NOTHING);
+		return new TeleportTransition(target, exit, Vec3.ZERO, entity.getYRot(), entity.getXRot(),
+				TeleportTransition.DO_NOTHING);
 	}
 
 	private static Vec3 resolveExit(ServerLevel target, boolean scanColumn, BlockPos origin) {
@@ -62,7 +62,7 @@ public final class DuskPortalTravel {
 				if (!level.getWorldBorder().isWithinBounds(x, z)) {
 					continue;
 				}
-				for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
+				for (int y = level.getMinY(); y <= level.getMaxY(); y++) {
 					cursor.set(x, y, z);
 					if (level.getBlockState(cursor).is(ModBlocks.DUSK_PORTAL.get())) {
 						double distance = dx * dx + dz * dz;
@@ -121,7 +121,7 @@ public final class DuskPortalTravel {
 		int y = scanColumn
 				? FALLBACK_DUSKHOLM_Y
 				: level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, origin.getX(), origin.getZ());
-		y = Math.max(level.getMinBuildHeight() + 2, Math.min(y, level.getMaxBuildHeight() - 6));
+		y = Math.max(level.getMinY() + 2, Math.min(y, level.getMaxY() - 5));
 		return new DestinationSearch.Spot(origin.getX(), y, origin.getZ());
 	}
 
@@ -171,7 +171,7 @@ public final class DuskPortalTravel {
 			}
 			if (!scanColumn) {
 				int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-				return y > level.getMinBuildHeight() ? OptionalInt.of(y) : OptionalInt.empty();
+				return y > level.getMinY() ? OptionalInt.of(y) : OptionalInt.empty();
 			}
 			BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 			for (int y = DUSKHOLM_TOP; y >= DUSKHOLM_BOTTOM; y--) {
@@ -186,7 +186,7 @@ public final class DuskPortalTravel {
 
 		@Override
 		public boolean isSafe(int x, int y, int z) {
-			if (y + 4 >= level.getMaxBuildHeight() || y - 1 <= level.getMinBuildHeight()) {
+			if (y + 4 > level.getMaxY() || y - 1 <= level.getMinY()) {
 				return false;
 			}
 			BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();

@@ -9,6 +9,8 @@ import dev.santiagosantofimio.duskholm.platform.Platform;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -28,16 +30,16 @@ public final class ModEntities {
 		Platform platform = Platforms.get();
 		GLIMMERHEN = platform.registerEntityType("glimmerhen", () -> EntityType.Builder
 				.of(GlimmerhenEntity::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(8)
-				.build(DuskholmMod.id("glimmerhen").toString()));
+				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("glimmerhen"))));
 		GLOOMHORN = platform.registerEntityType("gloomhorn", () -> EntityType.Builder
 				.of(GloomhornEntity::new, MobCategory.CREATURE).sized(0.9F, 1.4F).clientTrackingRange(10)
-				.build(DuskholmMod.id("gloomhorn").toString()));
+				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("gloomhorn"))));
 		SHADE = platform.registerEntityType("shade", () -> EntityType.Builder
 				.of(ShadeEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8)
-				.build(DuskholmMod.id("shade").toString()));
+				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("shade"))));
 		DUSK_SOVEREIGN = platform.registerEntityType("dusk_sovereign", () -> EntityType.Builder
 				.of(DuskSovereignEntity::new, MobCategory.MONSTER).sized(1.2F, 3.6F).clientTrackingRange(12)
-				.fireImmune().build(DuskholmMod.id("dusk_sovereign").toString()));
+				.fireImmune().build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("dusk_sovereign"))));
 
 		platform.registerAttributes(GLIMMERHEN, GlimmerhenEntity::createAttributes);
 		platform.registerAttributes(GLOOMHORN, GloomhornEntity::createAttributes);

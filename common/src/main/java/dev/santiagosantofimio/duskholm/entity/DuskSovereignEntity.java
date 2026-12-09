@@ -12,7 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -85,10 +85,10 @@ public class DuskSovereignEntity extends Monster {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel serverLevel) {
+		super.customServerAiStep(serverLevel);
 		bossEvent.setProgress(getHealth() / getMaxHealth());
-		if (!(level() instanceof ServerLevel serverLevel) || getTarget() == null) {
+		if (getTarget() == null) {
 			return;
 		}
 		boolean enraged = getHealth() < getMaxHealth() * 0.5F;
@@ -104,10 +104,10 @@ public class DuskSovereignEntity extends Monster {
 		int nearby = serverLevel.getEntitiesOfClass(ShadeEntity.class, area).size();
 		int cap = DuskholmConfig.get().bossShadeCap();
 		for (int i = 0; i < 2 && nearby + i < cap; i++) {
-			ShadeEntity shade = ModEntities.SHADE.get().create(serverLevel);
+			ShadeEntity shade = ModEntities.SHADE.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
 			if (shade != null) {
-				shade.moveTo(getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, random.nextFloat() * 360.0F, 0.0F);
-				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+				shade.snapTo(getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, random.nextFloat() * 360.0F, 0.0F);
+				shade.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(shade.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
 				shade.setTarget(getTarget());
 				serverLevel.addFreshEntity(shade);
 			}

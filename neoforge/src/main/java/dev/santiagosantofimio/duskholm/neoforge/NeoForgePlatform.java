@@ -18,9 +18,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -34,9 +32,6 @@ public final class NeoForgePlatform implements Platform {
 	private final DeferredRegister<CreativeModeTab> tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB,
 			DuskholmMod.MOD_ID);
 
-	private final DeferredRegister<ArmorMaterial> armorMaterials = DeferredRegister.create(Registries.ARMOR_MATERIAL,
-			DuskholmMod.MOD_ID);
-
 	private final DeferredRegister<EntityType<?>> entityTypes = DeferredRegister.create(Registries.ENTITY_TYPE,
 			DuskholmMod.MOD_ID);
 	private final List<Consumer<EntityAttributeCreationEvent>> attributeHandlers = new ArrayList<>();
@@ -46,7 +41,6 @@ public final class NeoForgePlatform implements Platform {
 		blocks.register(bus);
 		items.register(bus);
 		tabs.register(bus);
-		armorMaterials.register(bus);
 		entityTypes.register(bus);
 		bus.addListener(this::onAttributes);
 		bus.addListener(this::onPlacements);
@@ -65,12 +59,6 @@ public final class NeoForgePlatform implements Platform {
 	@Override
 	public Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory) {
 		return tabs.register(name, factory);
-	}
-
-	@Override
-	public Supplier<Holder<ArmorMaterial>> registerArmorMaterial(String name, Supplier<ArmorMaterial> factory) {
-		Holder<ArmorMaterial> holder = armorMaterials.register(name, factory);
-		return () -> holder;
 	}
 
 	@Override

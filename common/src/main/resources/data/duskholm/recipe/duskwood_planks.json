@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "tag": "duskholm:duskwood_logs"
-    }
+    "#duskholm:duskwood_logs"
   ],
   "result": {
     "id": "duskholm:duskwood_planks",

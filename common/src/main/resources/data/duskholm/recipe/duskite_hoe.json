@@ -7,12 +7,8 @@
     " S"
   ],
   "key": {
-    "I": {
-      "item": "duskholm:duskite_ingot"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "I": "duskholm:duskite_ingot",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "duskholm:duskite_hoe",

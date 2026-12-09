@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -36,7 +36,7 @@ public class ShadeEntity extends Monster {
 				.add(Attributes.FOLLOW_RANGE, 24.0);
 	}
 
-	public static boolean checkSpawn(EntityType<ShadeEntity> type, ServerLevelAccessor level, MobSpawnType reason,
+	public static boolean checkSpawn(EntityType<ShadeEntity> type, ServerLevelAccessor level, EntitySpawnReason reason,
 			BlockPos pos, RandomSource random) {
 		return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
 	}

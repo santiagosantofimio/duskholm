@@ -7,9 +7,7 @@
     "III"
   ],
   "key": {
-    "I": {
-      "item": "duskholm:duskite_ingot"
-    }
+    "I": "duskholm:duskite_ingot"
   },
   "result": {
     "id": "duskholm:duskite_chestplate",

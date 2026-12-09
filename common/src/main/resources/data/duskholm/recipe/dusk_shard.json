@@ -2,9 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    { "item": "minecraft:amethyst_shard" },
-    { "item": "minecraft:glowstone_dust" },
-    { "item": "minecraft:lapis_lazuli" }
+    "minecraft:amethyst_shard",
+    "minecraft:glowstone_dust",
+    "minecraft:lapis_lazuli"
   ],
-  "result": { "id": "duskholm:dusk_shard", "count": 1 }
+  "result": {
+    "id": "duskholm:dusk_shard",
+    "count": 1
+  }
 }

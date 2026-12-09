@@ -15,14 +15,14 @@ public final class DuskholmCommands {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("duskholm")
 				.then(Commands.literal("reload")
-						.requires(source -> source.hasPermission(2))
+						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 						.executes(context -> {
 							DuskholmConfig.reload();
 							context.getSource().sendSuccess(() -> Component.translatable("command.duskholm.reload"), true);
 							return 1;
 						}))
 				.then(Commands.literal("status")
-						.requires(source -> source.hasPermission(2))
+						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 						.executes(context -> {
 							int defeated = DuskholmSavedData.get(context.getSource().getServer()).bossDefeatedCount();
 							context.getSource().sendSuccess(() -> Component.translatable("command.duskholm.status", defeated), false);

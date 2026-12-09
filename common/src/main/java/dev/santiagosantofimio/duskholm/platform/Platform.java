@@ -2,14 +2,12 @@ package dev.santiagosantofimio.duskholm.platform;
 
 import java.nio.file.Path;
 import java.util.function.Supplier;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.Mob;
@@ -23,8 +21,6 @@ public interface Platform {
 	Supplier<Item> registerItem(String name, Supplier<Item> factory);
 
 	Supplier<CreativeModeTab> registerCreativeTab(String name, Supplier<CreativeModeTab> factory);
-
-	Supplier<Holder<ArmorMaterial>> registerArmorMaterial(String name, Supplier<ArmorMaterial> factory);
 
 	<T extends Entity> Supplier<EntityType<T>> registerEntityType(String name, Supplier<EntityType<T>> factory);
 
