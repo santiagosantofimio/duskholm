@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "duskholm:block/constellation_pillar"
+    },
+    "lit=true": {
+      "model": "duskholm:block/constellation_pillar_charged"
+    }
+  }
+}

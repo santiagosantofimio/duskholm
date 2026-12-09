@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DQD",
+    "QLQ",
+    "DQD"
+  ],
+  "key": {
+    "D": {
+      "item": "duskholm:dusk_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "L": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "item": "duskholm:star_altar",
+    "count": 1
+  }
+}

@@ -6,7 +6,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 ## Features
 
-- A new dimension, Duskholm, reached through a portal built from Portal Frame blocks and lit with a Dusk Shard.
+- A new dimension, Duskholm, reached by charging a Star Altar with Dusk Shards under the night sky.
 - Three biomes: Twilight Forest, Crystal Plain and Spectral Swamp.
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor.
@@ -16,10 +16,10 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 ## Getting in
 
-1. Craft Portal Frames: 8 polished blackstone around 1 quartz gives 4.
-2. Craft a Dusk Shard: quartz, glowstone dust and lapis lazuli, shapeless.
-3. Build a closed rectangle of Portal Frame blocks, at least 2 wide and 3 tall inside, and use the Dusk Shard on the frame.
-4. Step into the portal. The destination is always checked for solid floor, free air and no fluids.
+1. Craft a Dusk Shard: quartz, glowstone dust and lapis lazuli, shapeless.
+2. Craft a Star Altar and four Constellation Pillars.
+3. Place the altar in the Overworld with a Constellation Pillar three blocks away to the north, south, east and west, and right-click each pillar with a Dusk Shard to charge it.
+4. At night, under open sky, stand on the altar. The way back from Duskholm is always open.
 
 ## Configuration
 
