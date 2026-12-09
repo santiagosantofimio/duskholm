@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "duskholm",
+  "version": "${version}",
+  "name": "Duskholm",
+  "description": "Un reino crepuscular con islas flotantes, flora luminosa y un jefe.",
+  "authors": ["Santiago Santofimio"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.santiagosantofimio.duskholm.fabric.DuskholmFabric"],
+    "client": ["dev.santiagosantofimio.duskholm.fabric.DuskholmFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

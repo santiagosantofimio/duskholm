@@ -1,0 +1,11 @@
+{
+  "type": "duskholm:duskholm",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "duskholm:duskholm",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "duskholm:twilight_forest"
+    }
+  }
+}

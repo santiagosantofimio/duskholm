@@ -1,0 +1,24 @@
+package dev.santiagosantofimio.duskholm;
+
+import dev.santiagosantofimio.duskholm.registry.ModBlocks;
+import dev.santiagosantofimio.duskholm.registry.ModItems;
+import dev.santiagosantofimio.duskholm.registry.ModTabs;
+import net.minecraft.resources.ResourceLocation;
+
+public final class DuskholmMod {
+
+	public static final String MOD_ID = "duskholm";
+
+	private DuskholmMod() {
+	}
+
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static void init() {
+		ModBlocks.register();
+		ModItems.register();
+		ModTabs.register();
+	}
+}

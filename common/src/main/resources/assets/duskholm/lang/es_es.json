@@ -1,0 +1,9 @@
+{
+  "biome.duskholm.twilight_forest": "Bosque crepuscular",
+  "block.duskholm.portal_frame": "Marco del portal de Duskholm",
+  "block.duskholm.dusk_portal": "Portal de Duskholm",
+  "item.duskholm.dusk_shard": "Fragmento crepuscular",
+  "itemGroup.duskholm": "Duskholm",
+  "message.duskholm.portal_invalid": "El marco debe ser un rectángulo cerrado de bloques de marco, de al menos 2 de ancho y 3 de alto por dentro.",
+  "message.duskholm.portal_wrong_dimension": "Este portal solo funciona en el Overworld y en Duskholm."
+}
