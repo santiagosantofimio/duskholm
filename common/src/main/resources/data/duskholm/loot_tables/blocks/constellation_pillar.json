@@ -12,10 +12,10 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "duskholm:portal_frame"
+          "name": "duskholm:constellation_pillar"
         }
       ]
     }
   ],
-  "random_sequence": "duskholm:blocks/portal_frame"
+  "random_sequence": "duskholm:blocks/constellation_pillar"
 }

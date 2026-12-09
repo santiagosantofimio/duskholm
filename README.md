@@ -6,7 +6,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 ## Features
 
-- A new dimension, Duskholm, reached through a portal built from Portal Frame blocks and lit with a Dusk Shard.
+- A new dimension, Duskholm, reached through a Star Altar ringed by four Constellation Pillars charged with Dusk Shards.
 - Three biomes: Twilight Forest, Crystal Plain and Spectral Swamp.
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor.
@@ -16,10 +16,11 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 ## Getting in
 
-1. Craft Portal Frames: 8 polished deepslate around 1 amethyst shard gives 4.
-2. Craft a Dusk Shard: amethyst shard, glowstone dust and lapis lazuli, shapeless.
-3. Build a closed rectangle of Portal Frame blocks, at least 2 wide and 3 tall inside, and use the Dusk Shard on the frame.
-4. Step into the portal. The destination is always checked for solid floor, free air and no fluids.
+1. Craft a Dusk Shard: amethyst shard, glowstone dust and lapis lazuli, shapeless.
+2. Craft a Star Altar: 4 Dusk Shards, 4 amethyst blocks and 1 lapis block.
+3. Craft Constellation Pillars: 1 amethyst block over 2 quartz blocks gives 4.
+4. Place the altar in the Overworld with a pillar 3 blocks away to the north, south, east and west, then right-click each pillar with a Dusk Shard.
+5. At night (13000 to 23000) with open sky above the altar, stand on it. The pillars discharge after each trip. The destination is always checked for solid floor, free air and no fluids, and the altar in Duskholm always lets you return.
 
 ## Configuration
 
@@ -27,8 +28,8 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| portalTransitionTicks | 40 | Ticks to wait inside the portal |
-| portalLookupRadius | 16 | Radius to look for an existing portal |
+| portalTransitionTicks | 40 | Ticks to wait on the altar |
+| portalLookupRadius | 16 | Radius to look for an existing altar |
 | portalSearchRadius | 32 | Radius to search for a safe landing |
 | shadeDamage | 4.0 | Shade attack damage |
 | gloomhornDamage | 4.0 | Gloomhorn attack damage |
