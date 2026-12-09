@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "duskholm-test",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Duskholm game tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["dev.santiagosantofimio.duskholm.test.PortalGameTests"]
+    "fabric-gametest": ["dev.santiagosantofimio.duskholm.test.AltarGameTests"]
   },
   "depends": {
     "duskholm": "*",

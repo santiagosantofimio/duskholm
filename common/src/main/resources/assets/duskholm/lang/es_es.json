@@ -1,11 +1,7 @@
 {
   "biome.duskholm.twilight_forest": "Bosque crepuscular",
-  "block.duskholm.portal_frame": "Marco del portal de Duskholm",
-  "block.duskholm.dusk_portal": "Portal de Duskholm",
   "item.duskholm.dusk_shard": "Fragmento crepuscular",
   "itemGroup.duskholm": "Duskholm",
-  "message.duskholm.portal_invalid": "El marco debe ser un rectángulo cerrado de bloques de marco, de al menos 2 de ancho y 3 de alto por dentro.",
-  "message.duskholm.portal_wrong_dimension": "Este portal solo funciona en el Overworld y en Duskholm.",
   "biome.duskholm.crystal_plain": "Llanura de cristal",
   "biome.duskholm.spectral_swamp": "Pantano espectral",
   "block.duskholm.dusk_stone": "Piedra crepuscular",
@@ -41,7 +37,7 @@
   "command.duskholm.reload": "Configuración de Duskholm recargada",
   "command.duskholm.status": "Soberano del Crepúsculo derrotado %s vez/veces en este mundo",
   "advancement.duskholm.root.title": "Hacia el crepúsculo",
-  "advancement.duskholm.root.description": "Entra en Duskholm",
+  "advancement.duskholm.root.description": "Carga un Altar Estelar bajo el cielo nocturno y asciende a Duskholm",
   "advancement.duskholm.duskite.title": "Metal crepuscular",
   "advancement.duskholm.duskite.description": "Funde un lingote de duskita",
   "advancement.duskholm.shade.title": "Persiguiendo sombras",
@@ -50,5 +46,11 @@
   "advancement.duskholm.geared.description": "Fabrica un peto de duskita",
   "advancement.duskholm.sovereign.title": "Soberano del Crepúsculo",
   "advancement.duskholm.sovereign.description": "Derrota al Soberano del Crepúsculo",
-  "itemGroup.duskholm.main": "Duskholm"
+  "itemGroup.duskholm.main": "Duskholm",
+  "block.duskholm.star_altar": "Altar Estelar",
+  "block.duskholm.constellation_pillar": "Pilar de Constelación",
+  "message.duskholm.altar_needs_pillars": "Carga los cuatro Pilares de Constelación con Fragmentos del Crepúsculo.",
+  "message.duskholm.altar_needs_night": "Las estrellas solo responden de noche.",
+  "message.duskholm.altar_needs_sky": "El altar necesita el cielo despejado encima.",
+  "message.duskholm.altar_wrong_dimension": "Este altar solo funciona en el Overworld y en Duskholm."
 }

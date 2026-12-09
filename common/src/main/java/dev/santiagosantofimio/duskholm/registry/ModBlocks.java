@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
-import dev.santiagosantofimio.duskholm.block.DuskPortalBlock;
+import dev.santiagosantofimio.duskholm.block.ConstellationPillarBlock;
+import dev.santiagosantofimio.duskholm.block.StarAltarBlock;
 import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
 import java.util.function.Supplier;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -16,8 +17,8 @@ import net.minecraft.world.level.material.MaterialColor;
 
 public final class ModBlocks {
 
-	public static Supplier<Block> PORTAL_FRAME;
-	public static Supplier<Block> DUSK_PORTAL;
+	public static Supplier<Block> STAR_ALTAR;
+	public static Supplier<Block> CONSTELLATION_PILLAR;
 	public static Supplier<Block> DUSK_STONE;
 	public static Supplier<Block> DUSK_SOIL;
 	public static Supplier<Block> DUSKWOOD_LOG;
@@ -37,10 +38,12 @@ public final class ModBlocks {
 	}
 
 	public static void register() {
-		PORTAL_FRAME = block("portal_frame", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_PURPLE).strength(4.0F, 30.0F).sound(SoundType.DEEPSLATE_BRICKS)
-				.requiresCorrectToolForDrops()));
-		DUSK_PORTAL = block("dusk_portal", () -> new DuskPortalBlock(Properties.of(Material.PORTAL, MaterialColor.COLOR_PURPLE).noCollission().noOcclusion().strength(-1.0F).sound(SoundType.GLASS)
-				.lightLevel(state -> 11).noDrops()));
+		STAR_ALTAR = block("star_altar", () -> new StarAltarBlock(Properties.of(Material.STONE, MaterialColor.COLOR_PURPLE)
+				.strength(3.5F, 30.0F).sound(SoundType.AMETHYST).lightLevel(state -> 8).requiresCorrectToolForDrops()));
+		CONSTELLATION_PILLAR = block("constellation_pillar", () -> new ConstellationPillarBlock(
+				Properties.of(Material.STONE, MaterialColor.COLOR_BLUE).strength(3.0F, 30.0F).sound(SoundType.DEEPSLATE_BRICKS)
+						.lightLevel(state -> state.getValue(ConstellationPillarBlock.CHARGED) ? 10 : 0)
+						.requiresCorrectToolForDrops()));
 		DUSK_STONE = block("dusk_stone", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_BLUE).strength(1.5F, 6.0F).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
 		DUSK_SOIL = block("dusk_soil", () -> new Block(Properties.of(Material.DIRT, MaterialColor.COLOR_PURPLE).strength(0.5F).sound(SoundType.MOSS)));
 		DUSKWOOD_LOG = block("duskwood_log", () -> new RotatedPillarBlock(Properties.of(Material.WOOD, MaterialColor.COLOR_BLUE).strength(2.0F).sound(SoundType.WOOD)));

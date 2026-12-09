@@ -25,7 +25,6 @@ final class ForgeClient {
 
 	private static void onClientSetup(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
-			ItemBlockRenderTypes.setRenderLayer(ModBlocks.DUSK_PORTAL.get(), RenderType.translucent());
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.DUSKWOOD_LEAVES.get(), RenderType.cutoutMipped());
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.GLOW_BLOOM.get(), RenderType.cutout());
 		});
