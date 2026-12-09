@@ -4,7 +4,7 @@ import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -37,7 +37,7 @@ public class ShadeEntity extends Monster {
 	}
 
 	public static boolean checkSpawn(EntityType<ShadeEntity> type, ServerLevelAccessor level, MobSpawnType reason,
-			BlockPos pos, RandomSource random) {
+			BlockPos pos, Random random) {
 		return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
 	}
 

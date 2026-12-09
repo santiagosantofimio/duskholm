@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:duskite_chestplate"
+    },
+    "title": {
+      "translate": "advancement.duskholm.geared.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.geared.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "duskholm:duskite_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:duskite"
+}

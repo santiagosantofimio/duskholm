@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:dusk_shard"
+    },
+    "title": {
+      "translate": "advancement.duskholm.root.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "duskholm:duskholm"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

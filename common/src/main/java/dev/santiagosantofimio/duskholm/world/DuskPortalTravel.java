@@ -8,11 +8,10 @@ import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 public final class DuskPortalTravel {
@@ -25,18 +24,21 @@ public final class DuskPortalTravel {
 	private DuskPortalTravel() {
 	}
 
-	public static DimensionTransition destination(ServerLevel source, Entity entity) {
-		ServerLevel target = source.getServer().getLevel(DuskholmDimensions.counterpart(source.dimension()));
-		if (target == null) {
-			return null;
-		}
-		return travelTo(target, target.dimension().equals(DuskholmDimensions.DUSKHOLM), entity);
+	public record Destination(ServerLevel level, Vec3 pos) {
 	}
 
-	public static DimensionTransition travelTo(ServerLevel target, boolean scanColumn, Entity entity) {
-		Vec3 exit = resolveExit(target, scanColumn, entity.blockPosition());
-		return new DimensionTransition(target, exit, Vec3.ZERO, entity.getYRot(), entity.getXRot(),
-				DimensionTransition.DO_NOTHING);
+	public static Destination locate(ServerLevel target, boolean scanColumn, BlockPos origin) {
+		return new Destination(target, resolveExit(target, scanColumn, origin));
+	}
+
+	public static void travel(ServerPlayer player) {
+		ServerLevel source = player.getLevel();
+		ServerLevel target = source.getServer().getLevel(DuskholmDimensions.counterpart(source.dimension()));
+		if (target == null) {
+			return;
+		}
+		Vec3 exit = resolveExit(target, target.dimension().equals(DuskholmDimensions.DUSKHOLM), player.blockPosition());
+		player.teleportTo(target, exit.x, exit.y, exit.z, player.getYRot(), player.getXRot());
 	}
 
 	private static Vec3 resolveExit(ServerLevel target, boolean scanColumn, BlockPos origin) {

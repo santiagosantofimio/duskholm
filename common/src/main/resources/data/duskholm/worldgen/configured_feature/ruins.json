@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:ruins/small_ruin",
+    "y_offset": -1
+  }
+}

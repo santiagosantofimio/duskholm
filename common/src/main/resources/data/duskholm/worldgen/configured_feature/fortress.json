@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:fortress/dusk_fortress",
+    "y_offset": -1
+  }
+}

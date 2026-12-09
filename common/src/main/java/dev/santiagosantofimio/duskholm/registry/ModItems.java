@@ -6,12 +6,15 @@ import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import dev.santiagosantofimio.duskholm.item.DuskiteArmorMaterial;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.HoeItem;
+import dev.santiagosantofimio.duskholm.item.DuskiteHoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
@@ -61,17 +64,24 @@ public final class ModItems {
 	}
 
 	private static Supplier<Item> blockItem(String name, Supplier<Block> block) {
-		return item(name, () -> new BlockItem(block.get(), new Item.Properties()));
+		return item(name, () -> new BlockItem(block.get(), props()));
 	}
 
-	private static Supplier<Item> armor(String name, ArmorItem.Type type) {
-		return item(name, () -> new ArmorItem(ModArmorMaterials.DUSKITE.get(), type,
-				new Item.Properties().durability(type.getDurability(35))));
+	private static Item.Properties props() {
+		return new Item.Properties().tab(ModTabs.MAIN);
+	}
+
+	private static Supplier<Item> armor(String name, EquipmentSlot slot) {
+		return item(name, () -> new ArmorItem(DuskiteArmorMaterial.INSTANCE, slot, props()));
+	}
+
+	private static Supplier<Item> egg(String name, Supplier<? extends EntityType<? extends Mob>> type, int primary, int secondary) {
+		return item(name, () -> Platforms.get().createSpawnEgg(type, primary, secondary, props()));
 	}
 
 	public static void register() {
 		DuskiteTier tier = DuskiteTier.INSTANCE;
-		DUSK_SHARD = item("dusk_shard", () -> new DuskShardItem(new Item.Properties().stacksTo(16)));
+		DUSK_SHARD = item("dusk_shard", () -> new DuskShardItem(props().stacksTo(16)));
 		PORTAL_FRAME = blockItem("portal_frame", ModBlocks.PORTAL_FRAME);
 		DUSK_STONE = blockItem("dusk_stone", ModBlocks.DUSK_STONE);
 		DUSK_SOIL = blockItem("dusk_soil", ModBlocks.DUSK_SOIL);
@@ -83,30 +93,23 @@ public final class ModItems {
 		DUSKITE_ORE = blockItem("duskite_ore", ModBlocks.DUSKITE_ORE);
 		DEEPSLATE_DUSKITE_ORE = blockItem("deepslate_duskite_ore", ModBlocks.DEEPSLATE_DUSKITE_ORE);
 		DUSKITE_BLOCK = blockItem("duskite_block", ModBlocks.DUSKITE_BLOCK);
-		RAW_DUSKITE = item("raw_duskite", () -> new Item(new Item.Properties()));
-		DUSKITE_INGOT = item("duskite_ingot", () -> new Item(new Item.Properties()));
-		DUSKITE_SWORD = item("duskite_sword", () -> new SwordItem(tier,
-				new Item.Properties().attributes(SwordItem.createAttributes(tier, 3, -2.4F))));
-		DUSKITE_PICKAXE = item("duskite_pickaxe", () -> new PickaxeItem(tier,
-				new Item.Properties().attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F))));
-		DUSKITE_AXE = item("duskite_axe", () -> new AxeItem(tier,
-				new Item.Properties().attributes(AxeItem.createAttributes(tier, 5.0F, -3.0F))));
-		DUSKITE_SHOVEL = item("duskite_shovel", () -> new ShovelItem(tier,
-				new Item.Properties().attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F))));
-		DUSKITE_HOE = item("duskite_hoe", () -> new HoeItem(tier,
-				new Item.Properties().attributes(HoeItem.createAttributes(tier, -3.0F, 0.0F))));
-		DUSKITE_HELMET = armor("duskite_helmet", ArmorItem.Type.HELMET);
-		DUSKITE_CHESTPLATE = armor("duskite_chestplate", ArmorItem.Type.CHESTPLATE);
-		DUSKITE_LEGGINGS = armor("duskite_leggings", ArmorItem.Type.LEGGINGS);
-		DUSKITE_BOOTS = armor("duskite_boots", ArmorItem.Type.BOOTS);
-		HEART_OF_DUSK = item("heart_of_dusk", () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
-		GLIMMERHEN_SPAWN_EGG = item("glimmerhen_spawn_egg",
-				() -> new SpawnEggItem(ModEntities.GLIMMERHEN.get(), 0x6A3FA0, 0x7DE0FF, new Item.Properties()));
-		GLOOMHORN_SPAWN_EGG = item("gloomhorn_spawn_egg",
-				() -> new SpawnEggItem(ModEntities.GLOOMHORN.get(), 0x3A2A5E, 0xB59CF0, new Item.Properties()));
-		SHADE_SPAWN_EGG = item("shade_spawn_egg",
-				() -> new SpawnEggItem(ModEntities.SHADE.get(), 0x1B1440, 0x9F6AE0, new Item.Properties()));
-		DUSK_SOVEREIGN_SPAWN_EGG = item("dusk_sovereign_spawn_egg",
-				() -> new SpawnEggItem(ModEntities.DUSK_SOVEREIGN.get(), 0x0E0A24, 0xFF5CA8, new Item.Properties()));
+		RAW_DUSKITE = item("raw_duskite", () -> new Item(props()));
+		DUSKITE_INGOT = item("duskite_ingot", () -> new Item(props()));
+		DUSKITE_SWORD = item("duskite_sword", () -> new SwordItem(tier, 3, -2.4F, props()));
+		DUSKITE_PICKAXE = item("duskite_pickaxe", () -> new PickaxeItem(tier, 1, -2.8F, props()) {
+		});
+		DUSKITE_AXE = item("duskite_axe", () -> new AxeItem(tier, 5.0F, -3.0F, props()) {
+		});
+		DUSKITE_SHOVEL = item("duskite_shovel", () -> new ShovelItem(tier, 1.5F, -3.0F, props()));
+		DUSKITE_HOE = item("duskite_hoe", () -> new DuskiteHoeItem(tier, -3, 0.0F, props()));
+		DUSKITE_HELMET = armor("duskite_helmet", EquipmentSlot.HEAD);
+		DUSKITE_CHESTPLATE = armor("duskite_chestplate", EquipmentSlot.CHEST);
+		DUSKITE_LEGGINGS = armor("duskite_leggings", EquipmentSlot.LEGS);
+		DUSKITE_BOOTS = armor("duskite_boots", EquipmentSlot.FEET);
+		HEART_OF_DUSK = item("heart_of_dusk", () -> new Item(props().rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
+		GLIMMERHEN_SPAWN_EGG = egg("glimmerhen_spawn_egg", ModEntities.GLIMMERHEN, 0x6A3FA0, 0x7DE0FF);
+		GLOOMHORN_SPAWN_EGG = egg("gloomhorn_spawn_egg", ModEntities.GLOOMHORN, 0x3A2A5E, 0xB59CF0);
+		SHADE_SPAWN_EGG = egg("shade_spawn_egg", ModEntities.SHADE, 0x1B1440, 0x9F6AE0);
+		DUSK_SOVEREIGN_SPAWN_EGG = egg("dusk_sovereign_spawn_egg", ModEntities.DUSK_SOVEREIGN, 0x0E0A24, 0xFF5CA8);
 	}
 }

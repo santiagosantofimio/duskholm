@@ -6,7 +6,7 @@ import dev.santiagosantofimio.duskholm.world.PortalShape;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -44,7 +44,7 @@ public class DuskShardItem extends Item {
 			return InteractionResult.FAIL;
 		}
 		shape.get().light(level);
-		level.playSound(null, start, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 0.7F);
+		level.playSound(null, start, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 0.7F);
 		if (player == null || !player.getAbilities().instabuild) {
 			context.getItemInHand().shrink(1);
 		}
@@ -53,7 +53,7 @@ public class DuskShardItem extends Item {
 
 	private static void notify(Player player, String key) {
 		if (player != null) {
-			player.displayClientMessage(Component.translatable(key), true);
+			player.displayClientMessage(new TranslatableComponent(key), true);
 		}
 	}
 }

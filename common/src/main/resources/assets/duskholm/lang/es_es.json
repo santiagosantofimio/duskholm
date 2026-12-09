@@ -49,5 +49,6 @@
   "advancement.duskholm.geared.title": "Forjado en el crepúsculo",
   "advancement.duskholm.geared.description": "Fabrica un peto de duskita",
   "advancement.duskholm.sovereign.title": "Soberano del Crepúsculo",
-  "advancement.duskholm.sovereign.description": "Derrota al Soberano del Crepúsculo"
+  "advancement.duskholm.sovereign.description": "Derrota al Soberano del Crepúsculo",
+  "itemGroup.duskholm.main": "Duskholm"
 }

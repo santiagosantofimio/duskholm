@@ -21,7 +21,9 @@
           -1,
           0
         ],
-        "blocks": "duskholm:dusk_soil"
+        "blocks": [
+          "duskholm:dusk_soil"
+        ]
       }
     },
     {

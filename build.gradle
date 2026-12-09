@@ -1,20 +1,77 @@
+def javaVersion = rootProject.java_version as int
+
 subprojects {
 	apply plugin: 'java'
 
 	group = rootProject.mod_group
 	version = rootProject.mod_version
 
+	base {
+		archivesName = "${rootProject.mod_id}-${project.name}-${rootProject.minecraft_version}"
+	}
+
 	java {
-		toolchain.languageVersion = JavaLanguageVersion.of(rootProject.java_version as int)
+		toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 		withSourcesJar()
+	}
+
+	sourceSets {
+		main {
+			java.srcDir(rootProject.file('common/src/main/java'))
+			resources.srcDir(rootProject.file('common/src/main/resources'))
+		}
+		test {
+			java.srcDir(rootProject.file('common/src/test/java'))
+		}
 	}
 
 	tasks.withType(JavaCompile).configureEach {
 		options.encoding = 'UTF-8'
-		options.release = rootProject.java_version as int
+		options.release = javaVersion
 	}
 
 	repositories {
 		mavenCentral()
 	}
+
+	dependencies {
+		testImplementation platform("org.junit:junit-bom:${rootProject.junit_version}")
+		testImplementation 'org.junit.jupiter:junit-jupiter'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+
+	test {
+		useJUnitPlatform()
+	}
+}
+
+apply plugin: 'java-base'
+
+def forgeJava = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaVersion) }
+def forgeBuild = tasks.register('forgeBuild', Exec) {
+	group = 'build'
+	workingDir = file('forge')
+	commandLine = ['./gradlew', 'build', '--no-daemon', '-q']
+	inputs.dir('forge/src')
+	inputs.dir('common/src')
+	outputs.dir('forge/build/libs')
+	doFirst {
+		environment('JAVA_HOME', forgeJava.get().metadata.installationPath.asFile.absolutePath)
+	}
+}
+
+tasks.named('build') {
+	dependsOn(':fabric:build', forgeBuild)
+}
+
+tasks.register('dist', Sync) {
+	group = 'build'
+	dependsOn(':fabric:assemble', forgeBuild)
+	from(project(':fabric').layout.buildDirectory.dir('libs')) {
+		include("${mod_id}-fabric-${minecraft_version}-${mod_version}.jar")
+	}
+	from('forge/build/libs') {
+		include("${mod_id}-forge-${minecraft_version}-${mod_version}.jar")
+	}
+	into(file('dist'))
 }

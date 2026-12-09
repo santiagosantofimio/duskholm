@@ -26,7 +26,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "duskholm:fortress",
+      "duskholm:ruins"
+    ],
     [],
     [
       "duskholm:ore_duskite"
@@ -40,7 +43,6 @@
       "minecraft:red_mushroom_swamp"
     ]
   ],
-  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [],
@@ -66,5 +68,7 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.4
+  "temperature": 0.4,
+  "precipitation": "none",
+  "category": "none"
 }

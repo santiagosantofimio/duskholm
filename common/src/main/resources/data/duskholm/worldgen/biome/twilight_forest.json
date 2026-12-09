@@ -26,7 +26,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "duskholm:fortress",
+      "duskholm:ruins"
+    ],
     [],
     [
       "duskholm:ore_duskite"
@@ -38,7 +41,6 @@
       "duskholm:glow_bloom_patch"
     ]
   ],
-  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [],
@@ -64,5 +66,7 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.5,
+  "precipitation": "none",
+  "category": "none"
 }

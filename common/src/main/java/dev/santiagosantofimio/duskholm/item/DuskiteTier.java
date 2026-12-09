@@ -1,11 +1,8 @@
 package dev.santiagosantofimio.duskholm.item;
 
 import dev.santiagosantofimio.duskholm.registry.ModItems;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
 
 public final class DuskiteTier implements Tier {
 
@@ -30,8 +27,8 @@ public final class DuskiteTier implements Tier {
 	}
 
 	@Override
-	public TagKey<Block> getIncorrectBlocksForDrops() {
-		return BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+	public int getLevel() {
+		return 3;
 	}
 
 	@Override
