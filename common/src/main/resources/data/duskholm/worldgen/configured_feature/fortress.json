@@ -5,13 +5,13 @@
       "type": "duskholm:template",
       "config": {
         "template": "duskholm:fortress/dusk_fortress",
-        "max_slope": 4
+        "max_slope": 8
       }
     },
     "decorator": {
       "type": "minecraft:chance",
       "config": {
-        "chance": 300
+        "chance": 40
       }
     }
   }

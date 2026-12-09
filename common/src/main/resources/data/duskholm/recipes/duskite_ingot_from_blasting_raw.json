@@ -6,7 +6,5 @@
   "ingredient": {
     "item": "duskholm:raw_duskite"
   },
-  "result": {
-    "item": "duskholm:duskite_ingot"
-  }
+  "result": "duskholm:duskite_ingot"
 }
