@@ -1,11 +1,7 @@
 {
   "aquifers_enabled": false,
-  "default_block": {
-    "Name": "duskholm:dusk_stone"
-  },
-  "default_fluid": {
-    "Name": "minecraft:air"
-  },
+  "default_block": "duskholm:dusk_stone",
+  "default_fluid": "minecraft:air",
   "disable_mob_generation": false,
   "legacy_random_source": true,
   "noise": {
@@ -15,18 +11,15 @@
     "size_vertical": 1
   },
   "noise_router": {
-    "barrier": 0.0,
     "continents": 0.0,
     "depth": 0.0,
     "erosion": 0.0,
     "final_density": {
       "type": "minecraft:interpolated",
-      "argument": "duskholm:islands"
+      "input": "duskholm:islands",
+      "cell_size_xz": 8,
+      "cell_size_y": 4
     },
-    "fluid_level_floodedness": 0.0,
-    "fluid_level_spread": 0.0,
-    "initial_density_without_jaggedness": "duskholm:islands",
-    "lava": 0.0,
     "ridges": 0.0,
     "temperature": {
       "type": "minecraft:noise",
@@ -35,15 +28,11 @@
       "y_scale": 0.0
     },
     "vegetation": 0.0,
-    "vein_gap": 0.0,
-    "vein_ridged": 0.0,
-    "vein_toggle": 0.0,
-    "preliminary_surface_level": 0.0
+    "chunk_surface_level": 0.0
   },
-  "ore_veins_enabled": false,
   "sea_level": 0,
   "spawn_target": [],
-  "surface_rule": {
+  "material_rule": {
     "type": "minecraft:sequence",
     "sequence": [
       {
@@ -65,9 +54,7 @@
           },
           "then_run": {
             "type": "minecraft:block",
-            "result_state": {
-              "Name": "minecraft:calcite"
-            }
+            "result_state": "minecraft:calcite"
           }
         }
       },
@@ -90,9 +77,7 @@
           },
           "then_run": {
             "type": "minecraft:block",
-            "result_state": {
-              "Name": "minecraft:mud"
-            }
+            "result_state": "minecraft:mud"
           }
         }
       },
@@ -107,9 +92,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": {
-            "Name": "duskholm:dusk_soil"
-          }
+          "result_state": "duskholm:dusk_soil"
         }
       },
       {
@@ -128,8 +111,8 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:deepslate",
-            "Properties": {
+            "id": "minecraft:deepslate",
+            "properties": {
               "axis": "y"
             }
           }

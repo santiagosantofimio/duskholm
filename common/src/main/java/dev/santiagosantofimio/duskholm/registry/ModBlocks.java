@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -51,7 +52,7 @@ public final class ModBlocks {
 				.requiresCorrectToolForDrops()));
 		DUSK_PORTAL = block("dusk_portal", properties -> new DuskPortalBlock(properties
 				.mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().strength(-1.0F).sound(SoundType.GLASS)
-				.lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable()));
+				.lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE).noLootTable()));
 		DUSK_STONE = block("dusk_stone", properties -> new Block(properties
 				.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
 		DUSK_SOIL = block("dusk_soil", properties -> new Block(properties
@@ -60,13 +61,13 @@ public final class ModBlocks {
 				.mapColor(MapColor.COLOR_BLUE).strength(2.0F).sound(SoundType.WOOD)));
 		DUSKWOOD_PLANKS = block("duskwood_planks", properties -> new Block(properties
 				.mapColor(MapColor.COLOR_BLUE).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-		DUSKWOOD_LEAVES = block("duskwood_leaves", properties -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, properties
+		DUSKWOOD_LEAVES = block("duskwood_leaves", properties -> new UntintedParticleLeavesBlock(0.01F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties
 				.mapColor(MapColor.COLOR_PURPLE).strength(0.2F).sound(SoundType.AZALEA_LEAVES).noOcclusion()
 				.isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false)
-				.isViewBlocking((state, level, pos) -> false)));
+				.isViewBlocking((state, level, pos, box) -> false)));
 		GLOW_BLOOM = block("glow_bloom", properties -> new GlowBloomBlock(properties
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).noCollision().instabreak().sound(SoundType.GRASS)
-				.lightLevel(state -> 10).pushReaction(PushReaction.DESTROY)));
+				.lightLevel(state -> 10).pushReaction(PushReaction.POPPED)));
 		DUSK_CRYSTAL_BLOCK = block("dusk_crystal_block", properties -> new Block(properties
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F).sound(SoundType.AMETHYST).lightLevel(state -> 12)
 				.requiresCorrectToolForDrops()));

@@ -20,14 +20,20 @@
       "count": 24
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": {
+      "type": "minecraft:offset",
+      "x": {
         "type": "minecraft:trapezoid",
         "min": -6,
         "max": 6,
         "plateau": 0
       },
-      "y_spread": {
+      "z": {
+        "type": "minecraft:trapezoid",
+        "min": -6,
+        "max": 6,
+        "plateau": 0
+      },
+      "y": {
         "type": "minecraft:trapezoid",
         "min": -2,
         "max": 2,

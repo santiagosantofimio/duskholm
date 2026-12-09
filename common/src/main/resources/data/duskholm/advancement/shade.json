@@ -18,15 +18,13 @@
     "c": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "duskholm:shade"
-            }
-          }
-        ]
+        "entity": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "duskholm:shade"
+          },
+          "type": "minecraft:entity_properties"
+        }
       }
     }
   },
