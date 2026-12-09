@@ -4,6 +4,18 @@ Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands
 
 Install it on both the client and the server. It needs no other mod besides the loader (Fabric API on Fabric).
 
+## Versions
+
+| Minecraft | Loaders | Source |
+| --- | --- | --- |
+| 26.3 | Fabric, NeoForge | [26.3](https://github.com/santiagosantofimio/duskholm/tree/26.3) |
+| 26.1.2 | Fabric, NeoForge | [26.1.2](https://github.com/santiagosantofimio/duskholm/tree/26.1.2) |
+| 1.21.11 | Fabric, NeoForge | [1.21.11](https://github.com/santiagosantofimio/duskholm/tree/1.21.11) |
+| 1.21.1 | Fabric, NeoForge | [main](https://github.com/santiagosantofimio/duskholm/tree/main) |
+| 1.20.1 | Fabric, Forge | [1.20.1](https://github.com/santiagosantofimio/duskholm/tree/1.20.1) |
+| 1.18.2 | Fabric, Forge | [1.18.2](https://github.com/santiagosantofimio/duskholm/tree/1.18.2) |
+| 1.16.5 | Fabric, Forge | [1.16.5](https://github.com/santiagosantofimio/duskholm/tree/1.16.5) |
+
 ## Features
 
 - A new dimension, Duskholm, reached through the Star Altar, a ritual under the night sky.
