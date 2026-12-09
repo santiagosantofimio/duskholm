@@ -1,5 +1,5 @@
 {
-  "biome.duskholm.twilight_forest": "Bosque crepuscular",
+  "biome.duskholm.gloaming_grove": "Arboleda del Ocaso",
   "item.duskholm.dusk_shard": "Fragmento crepuscular",
   "itemGroup.duskholm": "Duskholm",
   "biome.duskholm.crystal_plain": "Llanura de cristal",
@@ -38,7 +38,7 @@
   "command.duskholm.status": "Soberano del Crepúsculo derrotado %s vez/veces en este mundo",
   "advancement.duskholm.root.title": "Hacia el crepúsculo",
   "advancement.duskholm.root.description": "Carga un Altar Estelar bajo el cielo nocturno y asciende a Duskholm",
-  "advancement.duskholm.duskite.title": "Metal crepuscular",
+  "advancement.duskholm.duskite.title": "Metal del ocaso",
   "advancement.duskholm.duskite.description": "Funde un lingote de duskita",
   "advancement.duskholm.shade.title": "Persiguiendo sombras",
   "advancement.duskholm.shade.description": "Derrota a una Sombra",

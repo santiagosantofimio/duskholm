@@ -19,7 +19,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 ## Features
 
 - A new dimension, Duskholm, reached through the Star Altar, a ritual under the night sky.
-- Three biomes: Twilight Forest, Crystal Plain and Spectral Swamp.
+- Three biomes: Gloaming Grove, Crystal Plain and Spectral Swamp.
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor.
 - Three creatures: Glimmerhen, Gloomhorn and the hostile Shade.

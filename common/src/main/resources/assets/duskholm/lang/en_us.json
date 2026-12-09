@@ -1,5 +1,5 @@
 {
-  "biome.duskholm.twilight_forest": "Twilight Forest",
+  "biome.duskholm.gloaming_grove": "Gloaming Grove",
   "item.duskholm.dusk_shard": "Dusk Shard",
   "itemGroup.duskholm": "Duskholm",
   "biome.duskholm.crystal_plain": "Crystal Plain",
@@ -38,7 +38,7 @@
   "command.duskholm.status": "Dusk Sovereign defeated %s time(s) in this world",
   "advancement.duskholm.root.title": "Into the Dusk",
   "advancement.duskholm.root.description": "Charge a Star Altar under the night sky and rise into Duskholm",
-  "advancement.duskholm.duskite.title": "Twilight Metal",
+  "advancement.duskholm.duskite.title": "Dusk Metal",
   "advancement.duskholm.duskite.description": "Smelt a duskite ingot",
   "advancement.duskholm.shade.title": "Chasing Shadows",
   "advancement.duskholm.shade.description": "Defeat a Shade",
