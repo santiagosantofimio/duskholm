@@ -47,7 +47,7 @@
           }
         },
         {
-          "biome": "duskholm:twilight_forest",
+          "biome": "duskholm:gloaming_grove",
           "parameters": {
             "temperature": 0.0,
             "humidity": 0.0,
