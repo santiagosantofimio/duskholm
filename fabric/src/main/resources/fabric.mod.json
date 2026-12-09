@@ -6,6 +6,7 @@
   "description": "Un reino crepuscular con islas flotantes, flora luminosa y un jefe.",
   "authors": ["Santiago Santofimio"],
   "license": "MIT",
+  "icon": "assets/duskholm/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.santiagosantofimio.duskholm.fabric.DuskholmFabric"],

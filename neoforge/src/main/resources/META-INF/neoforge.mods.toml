@@ -1,6 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "MIT"
+logoFile = "assets/duskholm/icon.png"
 
 [[mods]]
 modId = "duskholm"
