@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.world.DuskholmSavedData;
@@ -8,7 +9,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -125,16 +125,16 @@ public class DuskSovereignEntity extends Monster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.WITHER_AMBIENT;
+		return ModSounds.SOVEREIGN.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.WITHER_HURT;
+		return ModSounds.SOVEREIGN.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.WITHER_DEATH;
+		return ModSounds.SOVEREIGN.death().get();
 	}
 }

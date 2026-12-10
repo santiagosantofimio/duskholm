@@ -30,6 +30,9 @@ public final class DuskholmConfig {
 		DEFAULTS.put("bossDamage", 10.0);
 		DEFAULTS.put("bossShadeCap", 4);
 		DEFAULTS.put("bossSummonIntervalTicks", 200);
+		DEFAULTS.put("mireLurkerDamage", 4.0);
+		DEFAULTS.put("matriarchHealth", 120.0);
+		DEFAULTS.put("matriarchDamage", 7.0);
 	}
 
 	private final Map<String, Number> values;
@@ -112,6 +115,18 @@ public final class DuskholmConfig {
 
 	public int bossShadeCap() {
 		return values.get("bossShadeCap").intValue();
+	}
+
+	public double mireLurkerDamage() {
+		return values.get("mireLurkerDamage").doubleValue();
+	}
+
+	public double matriarchHealth() {
+		return Math.max(1.0, values.get("matriarchHealth").doubleValue());
+	}
+
+	public double matriarchDamage() {
+		return values.get("matriarchDamage").doubleValue();
 	}
 
 	public int bossSummonIntervalTicks() {

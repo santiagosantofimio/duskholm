@@ -20,7 +20,8 @@ public class DuskwoodTreeFeature extends Feature<NoneFeatureConfiguration> {
 
 	@Override
 	public boolean place(WorldGenLevel level, ChunkGenerator generator, Random random, BlockPos pos, NoneFeatureConfiguration config) {
-		if (!level.getBlockState(pos.below()).is(ModBlocks.DUSK_SOIL.get())) {
+		BlockState ground = level.getBlockState(pos.below());
+		if (!ground.is(ModBlocks.DUSK_SOIL.get()) && !ground.is(ModBlocks.GLOAM_TURF.get())) {
 			return false;
 		}
 		int height = 5 + random.nextInt(3);

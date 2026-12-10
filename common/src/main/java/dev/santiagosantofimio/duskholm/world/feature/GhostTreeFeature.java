@@ -1,0 +1,68 @@
+package dev.santiagosantofimio.duskholm.world.feature;
+
+import dev.santiagosantofimio.duskholm.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import java.util.Random;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+public final class GhostTreeFeature extends Feature<NoneFeatureConfiguration> {
+
+	public GhostTreeFeature() {
+		super(NoneFeatureConfiguration.CODEC);
+	}
+
+	@Override
+	public boolean place(WorldGenLevel level, ChunkGenerator generator, Random random, BlockPos base,
+			NoneFeatureConfiguration config) {
+		if (!level.getBlockState(base.below()).is(Blocks.SOUL_SOIL)) {
+			return false;
+		}
+		int height = 6 + random.nextInt(6);
+		BlockPos.MutableBlockPos trunk = base.mutable();
+		for (int y = 0; y < height; y++) {
+			log(level, trunk, Direction.Axis.Y);
+			if (y > 2 && random.nextInt(4) == 0) {
+				trunk.move(Direction.Plane.HORIZONTAL.getRandomDirection(random));
+				log(level, trunk, Direction.Axis.Y);
+			}
+			if (y > 2 && random.nextInt(2) == 0) {
+				branch(level, random, trunk.immutable());
+			}
+			trunk.move(Direction.UP);
+		}
+		branch(level, random, trunk.below());
+		branch(level, random, trunk.below());
+		return true;
+	}
+
+	private void branch(WorldGenLevel level, Random random, BlockPos start) {
+		Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+		BlockPos tip = start;
+		int length = 2 + random.nextInt(3);
+		for (int step = 0; step < length; step++) {
+			tip = tip.relative(side);
+			log(level, tip, side.getAxis());
+			if (random.nextInt(2) == 0) {
+				Vines.hang(level, ModBlocks.GHOST_MOSS.get(), tip.below(), 1 + random.nextInt(4));
+			}
+			if (step == length - 1) {
+				tip = tip.above();
+				log(level, tip, Direction.Axis.Y);
+			}
+		}
+	}
+
+	private void log(WorldGenLevel level, BlockPos pos, Direction.Axis axis) {
+		BlockState current = level.getBlockState(pos);
+		if (current.getMaterial().isReplaceable()) {
+			setBlock(level, pos, ModBlocks.GHOSTWOOD_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis));
+		}
+	}
+}

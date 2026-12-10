@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:decorated",
+  "config": {
+    "feature": {
+      "type": "minecraft:decorated",
+      "config": {
+        "feature": {
+          "type": "minecraft:decorated",
+          "config": {
+            "feature": {
+              "type": "duskholm:gloam_willow",
+              "config": {}
+            },
+            "decorator": {
+              "type": "minecraft:heightmap_world_surface",
+              "config": {}
+            }
+          }
+        },
+        "decorator": {
+          "type": "minecraft:square",
+          "config": {}
+        }
+      }
+    },
+    "decorator": {
+      "type": "minecraft:chance",
+      "config": {
+        "chance": 3
+      }
+    }
+  }
+}

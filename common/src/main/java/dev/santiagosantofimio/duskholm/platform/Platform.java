@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.platform;
 
+import net.minecraft.sounds.SoundEvent;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.Entity;
@@ -33,6 +34,8 @@ public interface Platform {
 	CreativeModeTab createTab(String name, Supplier<ItemStack> icon);
 
 	Item createSpawnEgg(Supplier<EntityType<? extends Mob>> type, int primaryColor, int secondaryColor, Item.Properties properties);
+
+	Supplier<SoundEvent> registerSound(String name);
 
 	Path configDirectory();
 }

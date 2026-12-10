@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:decorated",
+  "config": {
+    "feature": {
+      "type": "duskholm:template",
+      "config": {
+        "template": "duskholm:crystal_observatory/main",
+        "max_slope": 8
+      }
+    },
+    "decorator": {
+      "type": "minecraft:chance",
+      "config": {
+        "chance": 40
+      }
+    }
+  }
+}

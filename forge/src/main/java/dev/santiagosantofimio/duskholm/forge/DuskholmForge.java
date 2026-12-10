@@ -1,5 +1,8 @@
 package dev.santiagosantofimio.duskholm.forge;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.command.DuskholmCommands;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
@@ -21,6 +24,11 @@ public final class DuskholmForge {
 		ForgePlatform platform = new ForgePlatform(modBus);
 		Platforms.set(platform);
 		DuskholmMod.init();
+		MinecraftForge.EVENT_BUS.addListener((LivingFallEvent event) -> {
+			if (event.getEntityLiving() instanceof Player player && SovereignArmorItem.wearsFullSet(player)) {
+				event.setCanceled(true);
+			}
+		});
 		platform.finish();
 		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModEntities::registerSpawnPlacements));
 		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> DuskholmCommands.register(event.getDispatcher()));

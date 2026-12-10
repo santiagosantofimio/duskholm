@@ -6,10 +6,10 @@
   "precipitation": "none",
   "category": "plains",
   "effects": {
-    "fog_color": 10463464,
+    "fog_color": 9340104,
     "foliage_color": 11902192,
     "grass_color": 11902192,
-    "sky_color": 9071072,
+    "sky_color": 8287176,
     "water_color": 6211808,
     "water_fog_color": 1981038,
     "mood_sound": {
@@ -19,10 +19,10 @@
       "tick_delay": 6000
     },
     "particle": {
-      "probability": 0.004,
       "options": {
         "type": "minecraft:end_rod"
-      }
+      },
+      "probability": 0.001
     }
   },
   "surface_builder": "duskholm:crystal_plain",
@@ -34,7 +34,10 @@
     [],
     [
       "duskholm:ruins",
-      "duskholm:fortress"
+      "duskholm:fortress",
+      "duskholm:crystal_observatory",
+      "duskholm:ruined_library",
+      "duskholm:wanderer_camp"
     ],
     [],
     [
@@ -44,7 +47,10 @@
     [],
     [],
     [
-      "duskholm:glow_bloom_patch"
+      "duskholm:glow_bloom_patch",
+      "duskholm:crystal_spire",
+      "duskholm:prism_grass_patch",
+      "duskholm:crystal_cluster_patch"
     ]
   ],
   "starts": [],
@@ -62,6 +68,12 @@
         "weight": 6,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "duskholm:prism_beetle",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],

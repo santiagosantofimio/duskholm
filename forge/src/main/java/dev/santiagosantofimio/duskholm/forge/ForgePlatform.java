@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.forge;
 
+import net.minecraft.sounds.SoundEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
@@ -33,6 +34,7 @@ public final class ForgePlatform implements Platform {
 	private final DeferredRegister<Item> items = DeferredRegister.create(ForgeRegistries.ITEMS, DuskholmMod.MOD_ID);
 	private final DeferredRegister<EntityType<?>> entities = DeferredRegister.create(ForgeRegistries.ENTITIES, DuskholmMod.MOD_ID);
 	private final DeferredRegister<Feature<?>> features = DeferredRegister.create(ForgeRegistries.FEATURES, DuskholmMod.MOD_ID);
+	private final DeferredRegister<SoundEvent> sounds = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, DuskholmMod.MOD_ID);
 	private final List<Consumer<EntityAttributeCreationEvent>> attributeConsumers = new ArrayList<>();
 
 	public ForgePlatform(IEventBus modBus) {
@@ -44,6 +46,7 @@ public final class ForgePlatform implements Platform {
 		items.register(modBus);
 		entities.register(modBus);
 		features.register(modBus);
+		sounds.register(modBus);
 		modBus.addListener((EntityAttributeCreationEvent event) -> attributeConsumers.forEach(consumer -> consumer.accept(event)));
 	}
 
@@ -93,6 +96,11 @@ public final class ForgePlatform implements Platform {
 	public Item createSpawnEgg(Supplier<EntityType<? extends Mob>> type, int primaryColor, int secondaryColor,
 			Item.Properties properties) {
 		return new ForgeSpawnEggItem(type, primaryColor, secondaryColor, properties);
+	}
+
+	@Override
+	public Supplier<SoundEvent> registerSound(String name) {
+		return sounds.register(name, () -> new SoundEvent(DuskholmMod.id(name)));
 	}
 
 	@Override

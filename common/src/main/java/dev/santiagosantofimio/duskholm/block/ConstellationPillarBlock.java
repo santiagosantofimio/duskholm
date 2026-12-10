@@ -1,9 +1,9 @@
 package dev.santiagosantofimio.duskholm.block;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import java.util.Random;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +40,7 @@ public class ConstellationPillarBlock extends Block {
 		}
 		if (!level.isClientSide) {
 			level.setBlock(pos, state.setValue(CHARGED, true), 3);
-			level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0F, 1.2F);
+			level.playSound(null, pos, ModSounds.PILLAR_CHARGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			if (!player.abilities.instabuild) {
 				stack.shrink(1);
 			}

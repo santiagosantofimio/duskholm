@@ -2,7 +2,7 @@
   "type": "minecraft:default",
   "config": {
     "top_material": {
-      "Name": "minecraft:quartz_block"
+      "Name": "duskholm:prism_soil"
     },
     "under_material": {
       "Name": "duskholm:dusk_stone"

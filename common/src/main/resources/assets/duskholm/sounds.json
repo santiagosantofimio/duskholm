@@ -1,0 +1,168 @@
+{
+  "pillar_charge": {
+    "subtitle": "subtitles.duskholm.pillar_charge",
+    "sounds": [
+      {
+        "name": "duskholm:pillar_charge"
+      }
+    ]
+  },
+  "altar_travel": {
+    "subtitle": "subtitles.duskholm.altar_travel",
+    "sounds": [
+      {
+        "name": "duskholm:altar_travel"
+      }
+    ]
+  },
+  "gloomhorn_ambient": {
+    "subtitle": "subtitles.duskholm.gloomhorn_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:gloomhorn_ambient"
+      }
+    ]
+  },
+  "gloomhorn_hurt": {
+    "subtitle": "subtitles.duskholm.gloomhorn_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:gloomhorn_hurt"
+      }
+    ]
+  },
+  "gloomhorn_death": {
+    "subtitle": "subtitles.duskholm.gloomhorn_death",
+    "sounds": [
+      {
+        "name": "duskholm:gloomhorn_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "glimmerhen_ambient": {
+    "subtitle": "subtitles.duskholm.glimmerhen_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:glimmerhen_ambient"
+      }
+    ]
+  },
+  "glimmerhen_hurt": {
+    "subtitle": "subtitles.duskholm.glimmerhen_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:glimmerhen_hurt"
+      }
+    ]
+  },
+  "glimmerhen_death": {
+    "subtitle": "subtitles.duskholm.glimmerhen_death",
+    "sounds": [
+      {
+        "name": "duskholm:glimmerhen_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "shade_ambient": {
+    "subtitle": "subtitles.duskholm.shade_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:shade_ambient"
+      }
+    ]
+  },
+  "shade_hurt": {
+    "subtitle": "subtitles.duskholm.shade_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:shade_hurt"
+      }
+    ]
+  },
+  "shade_death": {
+    "subtitle": "subtitles.duskholm.shade_death",
+    "sounds": [
+      {
+        "name": "duskholm:shade_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "sovereign_ambient": {
+    "subtitle": "subtitles.duskholm.sovereign_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:sovereign_ambient"
+      }
+    ]
+  },
+  "sovereign_hurt": {
+    "subtitle": "subtitles.duskholm.sovereign_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:sovereign_hurt"
+      }
+    ]
+  },
+  "sovereign_death": {
+    "subtitle": "subtitles.duskholm.sovereign_death",
+    "sounds": [
+      {
+        "name": "duskholm:sovereign_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "mire_lurker_ambient": {
+    "subtitle": "subtitles.duskholm.mire_lurker_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:mire_lurker_ambient"
+      }
+    ]
+  },
+  "mire_lurker_hurt": {
+    "subtitle": "subtitles.duskholm.mire_lurker_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:mire_lurker_hurt"
+      }
+    ]
+  },
+  "mire_lurker_death": {
+    "subtitle": "subtitles.duskholm.mire_lurker_death",
+    "sounds": [
+      {
+        "name": "duskholm:mire_lurker_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "mire_matriarch_ambient": {
+    "subtitle": "subtitles.duskholm.mire_matriarch_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:mire_matriarch_ambient"
+      }
+    ]
+  },
+  "mire_matriarch_hurt": {
+    "subtitle": "subtitles.duskholm.mire_matriarch_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:mire_matriarch_hurt"
+      }
+    ]
+  },
+  "mire_matriarch_death": {
+    "subtitle": "subtitles.duskholm.mire_matriarch_death",
+    "sounds": [
+      {
+        "name": "duskholm:mire_matriarch_hurt",
+        "pitch": 0.6
+      }
+    ]
+  }
+}
