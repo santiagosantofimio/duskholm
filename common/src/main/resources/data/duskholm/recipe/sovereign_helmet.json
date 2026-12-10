@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "duskholm:sovereign_core"
+  },
+  "base": {
+    "item": "duskholm:duskite_helmet"
+  },
+  "addition": {
+    "item": "duskholm:duskite_ingot"
+  },
+  "result": {
+    "id": "duskholm:sovereign_helmet",
+    "count": 1
+  }
+}

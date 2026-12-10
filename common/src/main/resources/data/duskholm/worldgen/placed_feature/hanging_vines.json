@@ -1,0 +1,8 @@
+{
+  "feature": "duskholm:hanging_vines",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

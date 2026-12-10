@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "duskholm:sovereign_core"
+  },
+  "base": {
+    "item": "duskholm:duskite_leggings"
+  },
+  "addition": {
+    "item": "duskholm:duskite_ingot"
+  },
+  "result": {
+    "id": "duskholm:sovereign_leggings",
+    "count": 1
+  }
+}

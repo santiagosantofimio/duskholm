@@ -1,9 +1,14 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -23,6 +28,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public class ShadeEntity extends Monster {
+
+	private static final int BLINK_COOLDOWN = 100;
+	private static final int DARKNESS_TICKS = 70;
+
+	private int blinkCooldown = BLINK_COOLDOWN;
 
 	public ShadeEntity(EntityType<? extends ShadeEntity> type, Level level) {
 		super(type, level);
@@ -53,17 +63,48 @@ public class ShadeEntity extends Monster {
 	}
 
 	@Override
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		if (blinkCooldown > 0) {
+			blinkCooldown--;
+			return;
+		}
+		if (!(getTarget() instanceof Player player) || distanceToSqr(player) < 25.0 || distanceToSqr(player) > 400.0 || isWatchedBy(player)) {
+			return;
+		}
+		Vec3 behind = player.position().subtract(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(2.0));
+		if (randomTeleport(behind.x, behind.y + 1.0, behind.z, true)) {
+			playSound(ModSounds.SHADE.ambient().get(), 1.0F, 1.5F);
+			blinkCooldown = BLINK_COOLDOWN;
+		}
+	}
+
+	private boolean isWatchedBy(Player player) {
+		Vec3 toMe = getEyePosition().subtract(player.getEyePosition()).normalize();
+		return player.getViewVector(1.0F).dot(toMe) > 0.5 && player.hasLineOfSight(this);
+	}
+
+	@Override
+	public boolean doHurtTarget(Entity target) {
+		boolean hurt = super.doHurtTarget(target);
+		if (hurt && target instanceof LivingEntity living) {
+			living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, DARKNESS_TICKS), this);
+		}
+		return hurt;
+	}
+
+	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.PHANTOM_AMBIENT;
+		return ModSounds.SHADE.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.PHANTOM_HURT;
+		return ModSounds.SHADE.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.PHANTOM_DEATH;
+		return ModSounds.SHADE.death().get();
 	}
 }

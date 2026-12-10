@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "duskholm:lantern_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 5,
+    "salt": 2236067
+  }
+}

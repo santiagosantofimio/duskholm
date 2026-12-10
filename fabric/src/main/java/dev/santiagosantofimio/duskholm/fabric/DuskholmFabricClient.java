@@ -1,5 +1,8 @@
 package dev.santiagosantofimio.duskholm.fabric;
 
+import dev.santiagosantofimio.duskholm.DuskholmMod;
+import dev.santiagosantofimio.duskholm.client.TwilightEffects;
+import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
 import dev.santiagosantofimio.duskholm.client.ClientRegistrar;
 import dev.santiagosantofimio.duskholm.client.ModRenderers;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
@@ -18,6 +21,15 @@ public final class DuskholmFabricClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DUSKWOOD_LEAVES.get(), RenderType.cutoutMipped());
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GLOW_BLOOM.get(), RenderType.cutout());
+		DimensionRenderingRegistry.registerDimensionEffects(DuskholmMod.id("twilight"), new TwilightEffects());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GLOAM_GRASS.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.LANTERN_VINE.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CRYSTAL_CLUSTER.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PRISM_GRASS.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GHOST_REED.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SPECTRAL_LILY.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.GHOST_MOSS.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOLLOW_FUNGUS.get(), RenderType.cutout());
 		ModRenderers.register(new ClientRegistrar() {
 			@Override
 			public <T extends Entity> void renderer(Supplier<EntityType<T>> type, EntityRendererProvider<T> provider) {
