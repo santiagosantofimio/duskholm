@@ -1,5 +1,9 @@
 package dev.santiagosantofimio.duskholm.fabric;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.tags.DamageTypeTags;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import dev.santiagosantofimio.duskholm.command.DuskholmCommands;
@@ -12,6 +16,8 @@ public final class DuskholmFabric implements ModInitializer {
 	public void onInitialize() {
 		Platforms.set(new FabricPlatform());
 		DuskholmMod.init();
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !(entity instanceof Player player
+				&& source.is(DamageTypeTags.IS_FALL) && SovereignArmorItem.wearsFullSet(player)));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> DuskholmCommands.register(dispatcher));
 	}
 }

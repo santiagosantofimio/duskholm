@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0
+
+- Four more structures with loot: the Watchtower, the Ruined Library, the Sunken Graveyard and the Wanderer Camp.
+- The crystal blocks have new faceted textures.
+- The Gloaming Grove, Crystal Plain and Spectral Swamp are rebuilt: new ground, plants and trees, giant glowcaps, crystal spires, ghost trees and marsh pools.
+- Three new structures with loot: the Lantern Shrine, the Crystal Observatory and the Stilt Hut.
+- Every creature has its own model and texture.
+- Four new creatures: the Dusk Ray, which catches falling players; the Prism Beetle, which deflects projectiles; the Marsh Wisp, which guides you to loot for a Dusk Shard; and the Lamp Snail, which lights up the dark.
+- New abilities: Shades blink behind you when you look away, Glimmerhens reveal nearby monsters, Mire Lurkers lure you in and the Matriarch drags you with her tongue.
+- Fixed arrival altars being built twice when the landing spot was far from the starting point.
+- The Veiled Hollows have their own ground, glowing fungus, stone pillars, bone arches and rune obelisks with loot.
+- Gloomhorns can be tamed with glow blooms and saddled. Hold jump while riding to leap about 12 blocks high and 20 forward, with no fall damage.
+- The Dusk Sovereign drops 4 Sovereign Cores. Each one upgrades a duskite armor piece at the smithing table and keeps its enchantments. The full Sovereign set removes fall damage and grants night vision.
+- New biome, the Veiled Hollows, below the mist, with more duskite and more Shades. Mist Geysers lift you back to the islands.
+- New creature, the Mire Lurker, which hides in swamp mud and ambushes.
+- New mini boss, the Mire Matriarch, in a nest in the Spectral Swamp. It drops Mire Pearls, which grant water breathing and night vision.
+- Own sounds for the creatures, the Star Altar and the geysers, with subtitles.
+- Three new advancements and three new config keys.
+- Fixed the missing item models of the duskite ingot and raw duskite.
+- The new terrain appears in newly generated chunks only.
+
 ## 1.1.1
 
 - The forest biome is now called Gloaming Grove, with a new identifier. In worlds created with an earlier version, forest chunks that were already generated lose their biome; new chunks are not affected.

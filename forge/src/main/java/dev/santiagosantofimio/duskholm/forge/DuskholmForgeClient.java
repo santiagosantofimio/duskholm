@@ -1,5 +1,8 @@
 package dev.santiagosantofimio.duskholm.forge;
 
+import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import dev.santiagosantofimio.duskholm.client.TwilightEffects;
+import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.client.ClientRegistrar;
 import dev.santiagosantofimio.duskholm.client.ModRenderers;
 import java.util.function.Supplier;
@@ -14,6 +17,8 @@ final class DuskholmForgeClient {
 	}
 
 	static void register(IEventBus modBus) {
+		modBus.addListener((RegisterDimensionSpecialEffectsEvent event) ->
+				event.register(DuskholmMod.id("twilight"), new TwilightEffects()));
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> ModRenderers.register(new ClientRegistrar() {
 			@Override
 			public <T extends Entity> void renderer(Supplier<EntityType<T>> type, EntityRendererProvider<T> provider) {

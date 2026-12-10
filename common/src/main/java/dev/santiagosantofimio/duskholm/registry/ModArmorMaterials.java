@@ -9,43 +9,56 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public final class ModArmorMaterials implements ArmorMaterial {
-	public static final ModArmorMaterials DUSKITE = new ModArmorMaterials();
+	public static final ModArmorMaterials DUSKITE = new ModArmorMaterials("duskholm:duskite", 35, 12,
+			SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F);
+	public static final ModArmorMaterials SOVEREIGN_DUSKITE = new ModArmorMaterials("duskholm:sovereign_duskite", 40, 15,
+			SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F);
 
-	private static final Map<ArmorItem.Type, Integer> DEFENSE = new EnumMap<>(ArmorItem.Type.class);
-	private static final Map<ArmorItem.Type, Integer> DURABILITY = new EnumMap<>(ArmorItem.Type.class);
+	private final String name;
+	private final int durabilityFactor;
+	private final int enchantmentValue;
+	private final SoundEvent equipSound;
+	private final float toughness;
+	private final float knockbackResistance;
+	private final Map<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
+	private final Map<ArmorItem.Type, Integer> durability = new EnumMap<>(ArmorItem.Type.class);
 
-	static {
-		DEFENSE.put(ArmorItem.Type.BOOTS, 3);
-		DEFENSE.put(ArmorItem.Type.LEGGINGS, 6);
-		DEFENSE.put(ArmorItem.Type.CHESTPLATE, 8);
-		DEFENSE.put(ArmorItem.Type.HELMET, 3);
-		DURABILITY.put(ArmorItem.Type.BOOTS, 13 * 35);
-		DURABILITY.put(ArmorItem.Type.LEGGINGS, 15 * 35);
-		DURABILITY.put(ArmorItem.Type.CHESTPLATE, 16 * 35);
-		DURABILITY.put(ArmorItem.Type.HELMET, 11 * 35);
-	}
-
-	private ModArmorMaterials() {
+	private ModArmorMaterials(String name, int durabilityFactor, int enchantmentValue, SoundEvent equipSound,
+			float toughness, float knockbackResistance) {
+		this.name = name;
+		this.durabilityFactor = durabilityFactor;
+		this.enchantmentValue = enchantmentValue;
+		this.equipSound = equipSound;
+		this.toughness = toughness;
+		this.knockbackResistance = knockbackResistance;
+		defense.put(ArmorItem.Type.BOOTS, 3);
+		defense.put(ArmorItem.Type.LEGGINGS, 6);
+		defense.put(ArmorItem.Type.CHESTPLATE, 8);
+		defense.put(ArmorItem.Type.HELMET, 3);
+		durability.put(ArmorItem.Type.BOOTS, 13 * durabilityFactor);
+		durability.put(ArmorItem.Type.LEGGINGS, 15 * durabilityFactor);
+		durability.put(ArmorItem.Type.CHESTPLATE, 16 * durabilityFactor);
+		durability.put(ArmorItem.Type.HELMET, 11 * durabilityFactor);
 	}
 
 	@Override
 	public int getDurabilityForType(ArmorItem.Type type) {
-		return DURABILITY.get(type);
+		return durability.get(type);
 	}
 
 	@Override
 	public int getDefenseForType(ArmorItem.Type type) {
-		return DEFENSE.get(type);
+		return defense.get(type);
 	}
 
 	@Override
 	public int getEnchantmentValue() {
-		return 12;
+		return enchantmentValue;
 	}
 
 	@Override
 	public SoundEvent getEquipSound() {
-		return SoundEvents.ARMOR_EQUIP_DIAMOND;
+		return equipSound;
 	}
 
 	@Override
@@ -55,16 +68,16 @@ public final class ModArmorMaterials implements ArmorMaterial {
 
 	@Override
 	public String getName() {
-		return "duskholm:duskite";
+		return name;
 	}
 
 	@Override
 	public float getToughness() {
-		return 2.0F;
+		return toughness;
 	}
 
 	@Override
 	public float getKnockbackResistance() {
-		return 0.0F;
+		return knockbackResistance;
 	}
 }

@@ -19,11 +19,12 @@ Install it on both the client and the server. It needs no other mod besides the 
 ## Features
 
 - A new dimension, Duskholm, reached through the Star Altar, a ritual under the night sky.
-- Three biomes: Gloaming Grove, Crystal Plain and Spectral Swamp.
+- Four biomes: Gloaming Grove, Crystal Plain, Spectral Swamp and the Veiled Hollows below the mist, with Mist Geysers that lift you back to the islands.
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
-- Duskite ore, ingots, a full set of tools and armor.
-- Three creatures: Glimmerhen, Gloomhorn and the hostile Shade.
-- Small ruins with loot and a fortress guarded by the Dusk Sovereign boss.
+- Duskite ore, ingots, a full set of tools and armor, and the Sovereign upgrade.
+- Creatures: Glimmerhen, the rideable Gloomhorn, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail, and the hostile Shade and Mire Lurker, each with its own model and ability.
+- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures.
+- Small ruins with loot, the nest of the Mire Matriarch and a fortress guarded by the Dusk Sovereign boss.
 - Advancements, a JSON config and the `/duskholm` command.
 
 ## Getting in
@@ -37,6 +38,12 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 The pillars lose their charge after each trip from the Overworld. You arrive next to an altar in Duskholm that works at any time: stand on it to go back. The destination is checked for solid floor, free air and no fluids.
 
+## Riding and upgrades
+
+- Use glow blooms on a Gloomhorn until it shows hearts, then put a saddle on it. Hold jump to charge a leap.
+- Smithing table: a Sovereign Core, a duskite armor piece and a duskite ingot give the Sovereign piece, keeping its enchantments. With all four there is no fall damage and you see in the dark.
+- Stand on a Mist Geyser for a second to rise to an island; sneak to stay. You can also craft one: dusk stone around a glow bloom (top) and a Dusk Shard (middle).
+
 ## Configuration
 
 The file `config/duskholm.json` is created on first start. Missing keys are added without touching your changes. Run `/duskholm reload` to apply edits.
@@ -44,7 +51,7 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | Key | Default | Meaning |
 | --- | --- | --- |
 | portalTransitionTicks | 40 | Ticks to stand on the altar before travelling |
-| portalLookupRadius | 16 | Radius to look for an existing altar at the destination |
+| portalLookupRadius | 16 | Radius to look for an existing altar at the destination (never smaller than portalSearchRadius) |
 | portalSearchRadius | 32 | Radius to search for a safe landing |
 | shadeDamage | 4.0 | Shade attack damage |
 | gloomhornDamage | 4.0 | Gloomhorn attack damage |
@@ -52,6 +59,9 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | bossDamage | 10.0 | Dusk Sovereign attack damage |
 | bossShadeCap | 4 | Maximum Shades the boss keeps alive |
 | bossSummonIntervalTicks | 200 | Ticks between boss summons |
+| mireLurkerDamage | 4.0 | Mire Lurker attack damage |
+| matriarchHealth | 120.0 | Mire Matriarch health |
+| matriarchDamage | 7.0 | Mire Matriarch attack damage |
 
 ## Commands
 
