@@ -1,5 +1,13 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.ArrayList;
@@ -54,6 +62,37 @@ public final class ModItems {
 	public static Supplier<Item> SHADE_SPAWN_EGG;
 	public static Supplier<Item> DUSK_SOVEREIGN_SPAWN_EGG;
 
+	public static Supplier<Item> SOVEREIGN_CORE;
+	public static Supplier<Item> SOVEREIGN_HELMET;
+	public static Supplier<Item> SOVEREIGN_CHESTPLATE;
+	public static Supplier<Item> SOVEREIGN_LEGGINGS;
+	public static Supplier<Item> SOVEREIGN_BOOTS;
+	public static Supplier<Item> MIRE_PEARL;
+	public static Supplier<Item> MIST_GEYSER;
+	public static Supplier<Item> MIRE_LURKER_SPAWN_EGG;
+	public static Supplier<Item> MIRE_MATRIARCH_SPAWN_EGG;
+
+	public static Supplier<Item> GLOAM_TURF;
+	public static Supplier<Item> GLOAM_GRASS;
+	public static Supplier<Item> LANTERN_VINE;
+	public static Supplier<Item> GLOWCAP_BLOCK;
+	public static Supplier<Item> GLOWCAP_STEM;
+	public static Supplier<Item> PRISM_SOIL;
+	public static Supplier<Item> ROSE_CRYSTAL_BLOCK;
+	public static Supplier<Item> CRYSTAL_CLUSTER;
+	public static Supplier<Item> PRISM_GRASS;
+	public static Supplier<Item> GHOST_REED;
+	public static Supplier<Item> SPECTRAL_LILY;
+	public static Supplier<Item> GHOST_MOSS;
+	public static Supplier<Item> GHOSTWOOD_LOG;
+	public static Supplier<Item> HOLLOW_MOSS;
+	public static Supplier<Item> HOLLOW_FUNGUS;
+	public static Supplier<Item> RUNE_STONE;
+	public static Supplier<Item> DUSK_RAY_SPAWN_EGG;
+	public static Supplier<Item> PRISM_BEETLE_SPAWN_EGG;
+	public static Supplier<Item> MARSH_WISP_SPAWN_EGG;
+	public static Supplier<Item> LAMP_SNAIL_SPAWN_EGG;
+
 	private ModItems() {
 	}
 
@@ -73,6 +112,16 @@ public final class ModItems {
 
 	private static Supplier<Item> armor(String name, ArmorType type) {
 		return item(name, properties -> new Item(properties.humanoidArmor(ModArmorMaterials.DUSKITE, type)));
+	}
+
+	private static Supplier<Item> sovereignArmor(String name, ArmorType type) {
+		return item(name, properties -> new SovereignArmorItem(properties.rarity(Rarity.RARE).fireResistant()
+				.humanoidArmor(ModArmorMaterials.SOVEREIGN_DUSKITE, type)));
+	}
+
+	private static Consumable pearlEffects() {
+		return Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
+				new MobEffectInstance(MobEffects.WATER_BREATHING, 3600), new MobEffectInstance(MobEffects.NIGHT_VISION, 3600)))).build();
 	}
 
 	public static void register() {
@@ -102,6 +151,43 @@ public final class ModItems {
 		DUSKITE_LEGGINGS = armor("duskite_leggings", ArmorType.LEGGINGS);
 		DUSKITE_BOOTS = armor("duskite_boots", ArmorType.BOOTS);
 		HEART_OF_DUSK = item("heart_of_dusk", properties -> new Item(properties.rarity(Rarity.EPIC).fireResistant().stacksTo(1)));
+		SOVEREIGN_CORE = item("sovereign_core", properties -> new Item(properties.rarity(Rarity.RARE).fireResistant()));
+		SOVEREIGN_HELMET = sovereignArmor("sovereign_helmet", ArmorType.HELMET);
+		SOVEREIGN_CHESTPLATE = sovereignArmor("sovereign_chestplate", ArmorType.CHESTPLATE);
+		SOVEREIGN_LEGGINGS = sovereignArmor("sovereign_leggings", ArmorType.LEGGINGS);
+		SOVEREIGN_BOOTS = sovereignArmor("sovereign_boots", ArmorType.BOOTS);
+		MIRE_PEARL = item("mire_pearl", properties -> new Item(properties.rarity(Rarity.UNCOMMON).stacksTo(16)
+				.food(new FoodProperties.Builder().alwaysEdible().build(), pearlEffects())));
+		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
+		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
+		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
+		LANTERN_VINE = blockItem("lantern_vine", ModBlocks.LANTERN_VINE);
+		GLOWCAP_BLOCK = blockItem("glowcap_block", ModBlocks.GLOWCAP_BLOCK);
+		GLOWCAP_STEM = blockItem("glowcap_stem", ModBlocks.GLOWCAP_STEM);
+		PRISM_SOIL = blockItem("prism_soil", ModBlocks.PRISM_SOIL);
+		ROSE_CRYSTAL_BLOCK = blockItem("rose_crystal_block", ModBlocks.ROSE_CRYSTAL_BLOCK);
+		CRYSTAL_CLUSTER = blockItem("crystal_cluster", ModBlocks.CRYSTAL_CLUSTER);
+		PRISM_GRASS = blockItem("prism_grass", ModBlocks.PRISM_GRASS);
+		GHOST_REED = blockItem("ghost_reed", ModBlocks.GHOST_REED);
+		GHOST_MOSS = blockItem("ghost_moss", ModBlocks.GHOST_MOSS);
+		GHOSTWOOD_LOG = blockItem("ghostwood_log", ModBlocks.GHOSTWOOD_LOG);
+		HOLLOW_MOSS = blockItem("hollow_moss", ModBlocks.HOLLOW_MOSS);
+		HOLLOW_FUNGUS = blockItem("hollow_fungus", ModBlocks.HOLLOW_FUNGUS);
+		RUNE_STONE = blockItem("rune_stone", ModBlocks.RUNE_STONE);
+		SPECTRAL_LILY = item("spectral_lily",
+				properties -> new PlaceOnWaterBlockItem(ModBlocks.SPECTRAL_LILY.get(), properties.useBlockDescriptionPrefix()));
+		DUSK_RAY_SPAWN_EGG = item("dusk_ray_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DUSK_RAY.get())));
+		PRISM_BEETLE_SPAWN_EGG = item("prism_beetle_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.PRISM_BEETLE.get())));
+		MARSH_WISP_SPAWN_EGG = item("marsh_wisp_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MARSH_WISP.get())));
+		LAMP_SNAIL_SPAWN_EGG = item("lamp_snail_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.LAMP_SNAIL.get())));
+		MIRE_LURKER_SPAWN_EGG = item("mire_lurker_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MIRE_LURKER.get())));
+		MIRE_MATRIARCH_SPAWN_EGG = item("mire_matriarch_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MIRE_MATRIARCH.get())));
 		GLIMMERHEN_SPAWN_EGG = item("glimmerhen_spawn_egg",
 				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.GLIMMERHEN.get())));
 		GLOOMHORN_SPAWN_EGG = item("gloomhorn_spawn_egg",

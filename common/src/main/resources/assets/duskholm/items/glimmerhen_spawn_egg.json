@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/template_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 6963104
-      },
-      {
-        "type": "minecraft:constant",
-        "value": 8249599
-      }
-    ]
+    "model": "duskholm:item/glimmerhen_spawn_egg"
   }
 }

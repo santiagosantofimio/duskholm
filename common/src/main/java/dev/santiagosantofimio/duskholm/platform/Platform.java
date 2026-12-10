@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.platform;
 
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.sounds.SoundEvent;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Supplier;
@@ -30,6 +32,10 @@ public interface Platform {
 
 	<T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacementType placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate);
+
+	Supplier<SoundEvent> registerSound(String name);
+
+	void registerFeature(String name, Supplier<Feature<?>> factory);
 
 	Path configDirectory();
 }

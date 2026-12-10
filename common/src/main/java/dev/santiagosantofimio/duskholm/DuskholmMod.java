@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm;
 
+import dev.santiagosantofimio.duskholm.registry.ModFeatures;
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
@@ -18,6 +20,8 @@ public final class DuskholmMod {
 	}
 
 	public static void init() {
+		ModSounds.register();
+		ModFeatures.register();
 		ModBlocks.register();
 		ModEntities.register();
 		ModItems.register();

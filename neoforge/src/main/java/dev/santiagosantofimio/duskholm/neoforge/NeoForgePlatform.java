@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.neoforge;
 
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.sounds.SoundEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
@@ -37,6 +39,8 @@ public final class NeoForgePlatform implements Platform {
 	private final DeferredRegister<EntityType<?>> entityTypes = DeferredRegister.create(Registries.ENTITY_TYPE,
 			DuskholmMod.MOD_ID);
 	private final List<Consumer<BuildCreativeModeTabContentsEvent>> tabContents = new ArrayList<>();
+	private final DeferredRegister<SoundEvent> sounds = DeferredRegister.create(Registries.SOUND_EVENT, DuskholmMod.MOD_ID);
+	private final DeferredRegister<Feature<?>> features = DeferredRegister.create(Registries.FEATURE, DuskholmMod.MOD_ID);
 	private final List<Consumer<EntityAttributeCreationEvent>> attributeHandlers = new ArrayList<>();
 	private final List<Consumer<RegisterSpawnPlacementsEvent>> placementHandlers = new ArrayList<>();
 
@@ -45,6 +49,8 @@ public final class NeoForgePlatform implements Platform {
 		items.register(bus);
 		tabs.register(bus);
 		entityTypes.register(bus);
+		sounds.register(bus);
+		features.register(bus);
 		bus.addListener(this::onAttributes);
 		bus.addListener((BuildCreativeModeTabContentsEvent event) -> tabContents.forEach(handler -> handler.accept(event)));
 		bus.addListener(this::onPlacements);
@@ -88,6 +94,16 @@ public final class NeoForgePlatform implements Platform {
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
 		placementHandlers.add(event -> event.register(type.get(), placement, heightmap, predicate,
 				RegisterSpawnPlacementsEvent.Operation.REPLACE));
+	}
+
+	@Override
+	public void registerFeature(String name, Supplier<Feature<?>> factory) {
+		features.register(name, factory);
+	}
+
+	@Override
+	public Supplier<SoundEvent> registerSound(String name) {
+		return sounds.register(name, () -> SoundEvent.createVariableRangeEvent(DuskholmMod.id(name)));
 	}
 
 	@Override

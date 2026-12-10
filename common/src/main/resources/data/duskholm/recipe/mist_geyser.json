@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SBS",
+    "SDS",
+    "SSS"
+  ],
+  "key": {
+    "S": "duskholm:dusk_stone",
+    "B": "duskholm:glow_bloom",
+    "D": "duskholm:dusk_shard"
+  },
+  "result": {
+    "id": "duskholm:mist_geyser",
+    "count": 1
+  }
+}
