@@ -1,12 +1,10 @@
-![Duskholm, a twilight realm of floating islands](https://cdn.modrinth.com/data/DY9tAZhU/images/5fb0ede34d650cd0cd47c80e1f878b887e5471ef.jpeg)
+![Duskholm](https://cdn.modrinth.com/data/cached_images/356e1eea0529f1a3dfa6dce989e323e69dcd67b3.jpeg)
 
-# Duskholm
+![Description](https://cdn.modrinth.com/data/cached_images/8af340f75bd0ff4e2a8206243d33eb0b20d7250c.jpeg)
 
-A twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over: three biomes, duskite gear, new creatures, ancient ruins and the Dusk Sovereign waiting in its fortress.
+Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over. On the other side wait glowing forests, crystal plains and haunted swamps, strange creatures, ruins full of loot, duskite gear and the Dusk Sovereign in its fortress.
 
-[Join the Discord](https://discord.gg/CNpTU9Nbgm) · [Support me on Ko-fi](https://ko-fi.com/santofimio)
-
-## How to get there
+![Getting there](https://cdn.modrinth.com/data/cached_images/b1a1f18b2fcfad70b2d2ee387df929b1d932b7c8.jpeg)
 
 ![The Star Altar ritual](https://cdn.modrinth.com/data/DY9tAZhU/images/d2614deab8ba65780eaf6bc5b45a3466c5c006cc.jpeg)
 
@@ -19,23 +17,57 @@ No obsidian frame, no flint and steel.
 5. Charge each pillar with a Dusk Shard.
 6. At night, under open sky, stand on the altar.
 
-The altar you arrive at stays charged, so you can always go back. On 1.16.5, which has no amethyst, quartz replaces it and the pillar uses 1 lapis block over 2 quartz blocks.
+The altar you arrive at stays charged, so you can always go back.
 
-## What is inside
+![Biomes and structures](https://cdn.modrinth.com/data/cached_images/93e8e09c61907781cb497ff759531fae9e115055.jpeg)
 
-- A new dimension with floating islands and safe arrival.
-- Three biomes: Gloaming Grove, Crystal Plain and Spectral Swamp.
-- Duskwood trees, glow blooms, crystals, duskite ore, tools and armor.
-- Glimmerhen, Gloomhorn and Shade creatures.
-- Ruins with loot and a boss fortress with the Dusk Sovereign.
-- Advancements, JSON config and `/duskholm` commands.
+- **Gloaming Grove:** Duskwood trees, giant glowcaps and glow blooms. Look for the Lantern Shrine and the Watchtower.
+- **Crystal Plain:** Open ground broken by crystal spires, with the Crystal Observatory and the Ruined Library.
+- **Spectral Swamp:** Ghost trees and marsh pools hide the Stilt Hut, the Sunken Graveyard and the nest of the Mire Matriarch.
+- **Veiled Hollows:** Below the mist: glowing fungus, stone pillars, bone arches and rune obelisks, with more duskite and more Shades. Mist Geysers lift you back to the islands.
 
-## Requirements
+You will also come across Wanderer Camps, ancient ruins and the fortress of the Dusk Sovereign.
 
-Install on both client and server. Fabric needs Fabric API. No other dependencies. The Overworld, the Nether and the End are not changed.
+![Creatures and bosses](https://cdn.modrinth.com/data/cached_images/8201a7dd1d1e9e0c4d7c9ee313828e9fac21f5d0.jpeg)
 
-## Español
+Every creature has its own model, texture and sounds.
 
-Un reino crepuscular de islas flotantes sobre un mar de niebla baja. Se entra con el **Altar Estelar**: coloca el altar, rodéalo con cuatro **Pilares de Constelación** a 3 bloques, carga cada pilar con un **Fragmento crepuscular** y súbete al altar de noche y a cielo abierto. Tres biomas, equipo de duskita, criaturas propias, ruinas y el Soberano del Crepúsculo en su fortaleza. Instálalo en cliente y servidor.
+- **Glimmerhen:** Reveals nearby monsters.
+- **Gloomhorn:** Tame it with glow blooms, saddle it and hold jump to leap about 12 blocks high and 20 forward.
+- **Dusk Ray:** Catches players who fall.
+- **Prism Beetle:** Deflects projectiles.
+- **Marsh Wisp:** Give it a Dusk Shard and it guides you to loot.
+- **Lamp Snail:** Lights up the dark.
+- **Shade:** Blinks behind you when you look away.
+- **Mire Lurker:** Hides in the swamp mud, lures you in and ambushes.
+- **Mire Matriarch** (mini boss): Drags you with her tongue. Drops Mire Pearls, which grant water breathing and night vision.
+- **Dusk Sovereign** (boss): Drops 4 Sovereign Cores. Each one upgrades a duskite armor piece and keeps its enchantments. The full set removes fall damage and grants night vision.
 
-¿Dudas, ideas o errores? [Entra al Discord](https://discord.gg/CNpTU9Nbgm). Si te gusta el mod, puedes [apoyarme en Ko-fi](https://ko-fi.com/santofimio).
+![Features](https://cdn.modrinth.com/data/cached_images/ee16345643f7c86a0256f0f67e2f81733b95b5a5.jpeg)
+
+- **Its own dimension:** The Overworld, the Nether and the End are not changed.
+- **Safe arrival:** You never appear inside a block or over the void.
+- **Progression:** Duskite ore, tools and armor, then the Sovereign upgrade, with their own advancements.
+- **Multiplayer ready:** Altars and boss victories are saved with the world.
+- **Configurable:** Settings live in `config/duskholm.json`. Apply them with `/duskholm reload`.
+- **Languages:** English and Spanish.
+
+![Installation](https://cdn.modrinth.com/data/cached_images/7d3eba204f1cbe17607d4e94858f861469314044.jpeg)
+
+1. Download the file for your Minecraft version (26.3, 26.1.2, 1.21.11, 1.21.1, 1.20.1, 1.18.2 or 1.16.5) and loader (Fabric, NeoForge or Forge).
+2. On Fabric, also install Fabric API. There are no other dependencies.
+3. Drop the jar into the `mods` folder of your game and of your server. It is needed on both.
+
+On 1.16.5, which has no amethyst, quartz replaces it, the pillar uses 1 lapis block over 2 quartz blocks and there are no Veiled Hollows.
+
+**En español:** Duskholm añade un reino crepuscular de islas flotantes. Se entra de noche con el Altar Estelar y cuatro Pilares de Constelación. Tiene biomas, estructuras, criaturas propias, equipo de duskita y dos jefes, con todos los textos en español. Se instala en cliente y servidor.
+
+![Community](https://cdn.modrinth.com/data/cached_images/b59f5fb7a9025c7f1cdb32673ca047279204b63b.jpeg)
+
+Questions, bug reports and ideas are welcome in the SSF Studio Discord: [discord.gg/CNpTU9Nbgm](https://discord.gg/CNpTU9Nbgm)
+
+![Contribute](https://cdn.modrinth.com/data/cached_images/b7364dc1249e6932dd11c68c0e98900ef2307547.jpeg)
+
+Duskholm is free. If you enjoy it and want to help me keep adding content, supporting more Minecraft versions and improving the art, you can [support me on Ko-fi](https://ko-fi.com/santofimio).
+
+Sharing the mod, reporting bugs and suggesting ideas on Discord helps just as much.
