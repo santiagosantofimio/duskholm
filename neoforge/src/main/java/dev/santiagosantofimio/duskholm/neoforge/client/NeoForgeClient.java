@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.neoforge.client;
 
+import dev.santiagosantofimio.duskholm.client.TwilightEffects;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.client.ClientRegistrar;
 import dev.santiagosantofimio.duskholm.client.ModRenderers;
@@ -16,6 +18,11 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class NeoForgeClient {
 
 	private NeoForgeClient() {
+	}
+
+	@SubscribeEvent
+	public static void onRegisterEffects(RegisterDimensionSpecialEffectsEvent event) {
+		event.register(DuskholmMod.id("twilight"), new TwilightEffects());
 	}
 
 	@SubscribeEvent
