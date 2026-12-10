@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:matriarch_nest/mire_nest",
+    "y_offset": -2
+  }
+}

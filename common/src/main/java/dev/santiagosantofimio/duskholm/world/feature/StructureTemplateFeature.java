@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.world.feature;
 
+import dev.santiagosantofimio.duskholm.world.GeyserLaunch;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public final class StructureTemplateFeature extends Feature<StructureTemplateFeature.Config> {
 
-	private static final int MIN_SURFACE = 20;
+	private static final int MIN_SURFACE = GeyserLaunch.ISLANDS_BOTTOM;
 
 	public record Config(ResourceLocation template, int yOffset) implements FeatureConfiguration {
 

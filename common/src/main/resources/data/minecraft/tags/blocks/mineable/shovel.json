@@ -1,5 +1,8 @@
 {
   "values": [
-    "duskholm:dusk_soil"
+    "duskholm:dusk_soil",
+    "duskholm:gloam_turf",
+    "duskholm:prism_soil",
+    "duskholm:hollow_moss"
   ]
 }

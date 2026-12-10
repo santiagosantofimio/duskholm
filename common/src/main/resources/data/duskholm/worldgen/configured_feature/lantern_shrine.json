@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:lantern_shrine/shrine",
+    "y_offset": -2
+  }
+}

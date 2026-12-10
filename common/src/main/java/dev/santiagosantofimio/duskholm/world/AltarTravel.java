@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.world;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.block.StarAltarBlock;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
@@ -14,7 +15,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -26,7 +26,7 @@ public final class AltarTravel {
 	private static final int SEARCH_STEP = 4;
 	private static final int FALLBACK_DUSKHOLM_Y = 110;
 	private static final int DUSKHOLM_TOP = 180;
-	private static final int DUSKHOLM_BOTTOM = 14;
+	private static final int DUSKHOLM_BOTTOM = GeyserLaunch.ISLANDS_BOTTOM;
 	private static final int FOOTPRINT = 4;
 	private static final int HEIGHT = 6;
 	private static final int NIGHT_START = 13000;
@@ -91,7 +91,7 @@ public final class AltarTravel {
 		if (level.dimension().equals(Level.OVERWORLD)) {
 			StarAltarBlock.setRingCharge(level, altar, false);
 		}
-		level.playSound(null, altar, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 0.6F);
+		level.playSound(null, altar, ModSounds.ALTAR_TRAVEL.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		player.teleportTo(exit.level(), exit.pos().x, exit.pos().y, exit.pos().z, player.getYRot(), player.getXRot());
 	}
 
@@ -118,7 +118,7 @@ public final class AltarTravel {
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 		BlockPos best = null;
 		double bestDistance = Double.MAX_VALUE;
-		int radius = DuskholmConfig.get().portalLookupRadius();
+		int radius = Math.max(DuskholmConfig.get().portalLookupRadius(), DuskholmConfig.get().portalSearchRadius());
 		for (int dx = -radius; dx <= radius; dx++) {
 			for (int dz = -radius; dz <= radius; dz++) {
 				int x = origin.getX() + dx;

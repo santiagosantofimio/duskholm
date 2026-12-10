@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:stilt_hut/main",
+    "y_offset": -2
+  }
+}

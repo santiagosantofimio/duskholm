@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:ruined_library/main",
+    "y_offset": -2
+  }
+}

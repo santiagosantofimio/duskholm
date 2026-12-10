@@ -10,17 +10,34 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 public final class DuskiteArmorMaterial implements ArmorMaterial {
 
-	public static final DuskiteArmorMaterial INSTANCE = new DuskiteArmorMaterial();
+	public static final DuskiteArmorMaterial INSTANCE = new DuskiteArmorMaterial("duskite", 35, 12,
+			SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F);
+	public static final DuskiteArmorMaterial SOVEREIGN = new DuskiteArmorMaterial("sovereign_duskite", 40, 15,
+			SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F);
 
 	private static final int[] DURABILITY = {13, 15, 16, 11};
 	private static final int[] DEFENSE = {3, 6, 8, 3};
 
-	private DuskiteArmorMaterial() {
+	private final String name;
+	private final int durabilityFactor;
+	private final int enchantmentValue;
+	private final SoundEvent equipSound;
+	private final float toughness;
+	private final float knockbackResistance;
+
+	private DuskiteArmorMaterial(String name, int durabilityFactor, int enchantmentValue, SoundEvent equipSound,
+			float toughness, float knockbackResistance) {
+		this.name = name;
+		this.durabilityFactor = durabilityFactor;
+		this.enchantmentValue = enchantmentValue;
+		this.equipSound = equipSound;
+		this.toughness = toughness;
+		this.knockbackResistance = knockbackResistance;
 	}
 
 	@Override
 	public int getDurabilityForSlot(EquipmentSlot slot) {
-		return DURABILITY[slot.getIndex()] * 35;
+		return DURABILITY[slot.getIndex()] * durabilityFactor;
 	}
 
 	@Override
@@ -30,12 +47,12 @@ public final class DuskiteArmorMaterial implements ArmorMaterial {
 
 	@Override
 	public int getEnchantmentValue() {
-		return 12;
+		return enchantmentValue;
 	}
 
 	@Override
 	public SoundEvent getEquipSound() {
-		return SoundEvents.ARMOR_EQUIP_DIAMOND;
+		return equipSound;
 	}
 
 	@Override
@@ -45,16 +62,16 @@ public final class DuskiteArmorMaterial implements ArmorMaterial {
 
 	@Override
 	public String getName() {
-		return DuskholmMod.MOD_ID + ":duskite";
+		return DuskholmMod.MOD_ID + ":" + name;
 	}
 
 	@Override
 	public float getToughness() {
-		return 2.0F;
+		return toughness;
 	}
 
 	@Override
 	public float getKnockbackResistance() {
-		return 0.0F;
+		return knockbackResistance;
 	}
 }

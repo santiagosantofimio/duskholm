@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing",
+  "base": {
+    "item": "duskholm:duskite_leggings"
+  },
+  "addition": {
+    "item": "duskholm:sovereign_core"
+  },
+  "result": {
+    "item": "duskholm:sovereign_leggings"
+  }
+}

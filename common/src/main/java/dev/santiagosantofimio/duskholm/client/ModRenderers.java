@@ -1,63 +1,92 @@
 package dev.santiagosantofimio.duskholm.client;
 
-import dev.santiagosantofimio.duskholm.DuskholmMod;
-import dev.santiagosantofimio.duskholm.entity.DuskSovereignEntity;
-import dev.santiagosantofimio.duskholm.entity.GlimmerhenEntity;
-import dev.santiagosantofimio.duskholm.entity.GloomhornEntity;
-import dev.santiagosantofimio.duskholm.entity.ShadeEntity;
-import dev.santiagosantofimio.duskholm.registry.ModEntities;
+import dev.santiagosantofimio.duskholm.client.model.LampSnailModel;
+import dev.santiagosantofimio.duskholm.client.model.MarshWispModel;
+import dev.santiagosantofimio.duskholm.client.model.PrismBeetleModel;
+import dev.santiagosantofimio.duskholm.client.model.DuskRayModel;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.ChickenModel;
-import net.minecraft.client.model.CowModel;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import dev.santiagosantofimio.duskholm.DuskholmMod;
+import dev.santiagosantofimio.duskholm.client.model.DuskSovereignModel;
+import dev.santiagosantofimio.duskholm.client.model.GlimmerhenModel;
+import dev.santiagosantofimio.duskholm.client.model.GloomhornModel;
+import dev.santiagosantofimio.duskholm.client.model.MireLurkerModel;
+import dev.santiagosantofimio.duskholm.client.model.MireMatriarchModel;
+import dev.santiagosantofimio.duskholm.client.model.ShadeModel;
+import dev.santiagosantofimio.duskholm.entity.MireLurkerEntity;
+import dev.santiagosantofimio.duskholm.registry.ModEntities;
+import java.util.function.Supplier;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.SaddleLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 
 public final class ModRenderers {
 
-	private static final ResourceLocation GLIMMERHEN = DuskholmMod.id("textures/entity/glimmerhen.png");
-	private static final ResourceLocation GLOOMHORN = DuskholmMod.id("textures/entity/gloomhorn.png");
-	private static final ResourceLocation SHADE = DuskholmMod.id("textures/entity/shade.png");
-	private static final ResourceLocation SOVEREIGN = DuskholmMod.id("textures/entity/dusk_sovereign.png");
+	private static final ResourceLocation GLOOMHORN_SADDLE = DuskholmMod.id("textures/entity/gloomhorn_saddle.png");
+	private static final float BURIED_DEPTH = 0.72F;
 
 	private ModRenderers() {
 	}
 
 	public static void register(ClientRegistrar registrar) {
-		registrar.renderer(ModEntities.GLIMMERHEN, context -> new MobRenderer<GlimmerhenEntity, ChickenModel<GlimmerhenEntity>>(
-				context, new ChickenModel<>(context.bakeLayer(ModelLayers.CHICKEN)), 0.3F) {
+		creature(registrar, ModEntities.PRISM_BEETLE, "prism_beetle", PrismBeetleModel::new, 0.6F, 1.0F);
+		creature(registrar, ModEntities.MARSH_WISP, "marsh_wisp", MarshWispModel::new, 0.0F, 1.0F);
+		creature(registrar, ModEntities.LAMP_SNAIL, "lamp_snail", LampSnailModel::new, 0.5F, 1.0F);
+		creature(registrar, ModEntities.DUSK_RAY, "dusk_ray", DuskRayModel::new, 0.9F, 1.4F);
+		creature(registrar, ModEntities.GLIMMERHEN, "glimmerhen", GlimmerhenModel::new, 0.3F, 1.0F);
+		registrar.renderer(ModEntities.GLOOMHORN, context -> {
+			CreatureRenderer<dev.santiagosantofimio.duskholm.entity.GloomhornEntity, GloomhornModel> renderer =
+					new CreatureRenderer<>(context, new GloomhornModel(), "gloomhorn", 0.8F, 1.0F);
+			renderer.addSaddle(new SaddleLayer<>(renderer, new GloomhornModel(), GLOOMHORN_SADDLE));
+			return renderer;
+		});
+		creature(registrar, ModEntities.SHADE, "shade", ShadeModel::new, 0.4F, 1.0F);
+		creature(registrar, ModEntities.DUSK_SOVEREIGN, "dusk_sovereign", DuskSovereignModel::new, 1.2F, 1.6F);
+		creature(registrar, ModEntities.MIRE_MATRIARCH, "mire_matriarch", MireMatriarchModel::new, 1.4F, 1.15F);
+		registrar.renderer(ModEntities.MIRE_LURKER, context -> new CreatureRenderer<MireLurkerEntity, MireLurkerModel>(
+				context, new MireLurkerModel(), "mire_lurker", 0.6F, 1.0F) {
 			@Override
-			public ResourceLocation getTextureLocation(GlimmerhenEntity entity) {
-				return GLIMMERHEN;
+			protected void scale(MireLurkerEntity entity, PoseStack poseStack, float partialTick) {
+				super.scale(entity, poseStack, partialTick);
+				if (entity.isBuried()) {
+					poseStack.translate(0.0F, BURIED_DEPTH, 0.0F);
+				}
 			}
 		});
-		registrar.renderer(ModEntities.GLOOMHORN, context -> new MobRenderer<GloomhornEntity, CowModel<GloomhornEntity>>(
-				context, new CowModel<>(context.bakeLayer(ModelLayers.COW)), 0.7F) {
-			@Override
-			public ResourceLocation getTextureLocation(GloomhornEntity entity) {
-				return GLOOMHORN;
-			}
-		});
-		registrar.renderer(ModEntities.SHADE, context -> new HumanoidMobRenderer<ShadeEntity, HumanoidModel<ShadeEntity>>(
-				context, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.5F) {
-			@Override
-			public ResourceLocation getTextureLocation(ShadeEntity entity) {
-				return SHADE;
-			}
-		});
-		registrar.renderer(ModEntities.DUSK_SOVEREIGN, context -> new HumanoidMobRenderer<DuskSovereignEntity, HumanoidModel<DuskSovereignEntity>>(
-				context, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 1.0F) {
-			@Override
-			protected void scale(DuskSovereignEntity entity, PoseStack poseStack, float partialTick) {
-				poseStack.scale(1.9F, 1.9F, 1.9F);
-			}
+	}
 
-			@Override
-			public ResourceLocation getTextureLocation(DuskSovereignEntity entity) {
-				return SOVEREIGN;
-			}
-		});
+	private static <T extends Mob, M extends EntityModel<T>> void creature(ClientRegistrar registrar, Supplier<EntityType<T>> type,
+			String name, Supplier<M> model, float shadow, float size) {
+		registrar.renderer(type, context -> new CreatureRenderer<T, M>(context, model.get(), name, shadow, size));
+	}
+
+	private static class CreatureRenderer<T extends Mob, M extends EntityModel<T>> extends MobRenderer<T, M> {
+
+		private final ResourceLocation texture;
+		private final float size;
+
+		CreatureRenderer(EntityRendererProvider.Context context, M model, String name, float shadow, float size) {
+			super(context, model, shadow);
+			this.texture = DuskholmMod.id("textures/entity/" + name + ".png");
+			this.size = size;
+			addLayer(new GlowLayer<>(this, DuskholmMod.id("textures/entity/" + name + "_glow.png")));
+		}
+
+		void addSaddle(net.minecraft.client.renderer.entity.layers.RenderLayer<T, M> layer) {
+			addLayer(layer);
+		}
+
+		@Override
+		protected void scale(T entity, PoseStack poseStack, float partialTick) {
+			poseStack.scale(size, size, size);
+		}
+
+		@Override
+		public ResourceLocation getTextureLocation(T entity) {
+			return texture;
+		}
 	}
 }

@@ -1,0 +1,75 @@
+{
+  "carvers": {},
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 1060908,
+    "foliage_color": 3105386,
+    "grass_color": 3828340,
+    "sky_color": 2240828,
+    "water_color": 4094568,
+    "water_fog_color": 1321509,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:warped_spore"
+      },
+      "probability": 0.006
+    }
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "duskholm:ore_duskite",
+      "duskholm:ore_duskite_hollows"
+    ],
+    [],
+    [],
+    [
+      "duskholm:mist_geyser",
+      "duskholm:hollow_bloom",
+      "duskholm:hollow_crystal",
+      "duskholm:hollow_pillar",
+      "duskholm:bone_arch",
+      "duskholm:hollow_obelisk",
+      "duskholm:hollow_fungus_patch"
+    ]
+  ],
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "duskholm:lamp_snail",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "duskholm:shade",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.4,
+  "precipitation": "none",
+  "category": "none"
+}

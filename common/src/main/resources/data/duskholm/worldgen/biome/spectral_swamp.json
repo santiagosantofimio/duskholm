@@ -2,10 +2,10 @@
   "carvers": {},
   "downfall": 0.9,
   "effects": {
-    "fog_color": 3033660,
+    "fog_color": 3362906,
     "foliage_color": 5143132,
     "grass_color": 7315578,
-    "sky_color": 4861560,
+    "sky_color": 4086392,
     "water_color": 4094568,
     "water_fog_color": 1321509,
     "mood_sound": {
@@ -18,7 +18,7 @@
       "options": {
         "type": "minecraft:white_ash"
       },
-      "probability": 0.004
+      "probability": 0.01
     }
   },
   "features": [
@@ -28,7 +28,11 @@
     [],
     [
       "duskholm:fortress",
-      "duskholm:ruins"
+      "duskholm:ruins",
+      "duskholm:matriarch_nest",
+      "duskholm:stilt_hut",
+      "duskholm:sunken_graveyard",
+      "duskholm:wanderer_camp"
     ],
     [],
     [
@@ -37,10 +41,9 @@
     [],
     [],
     [
-      "minecraft:trees_swamp",
-      "minecraft:flower_swamp",
-      "minecraft:brown_mushroom_swamp",
-      "minecraft:red_mushroom_swamp"
+      "duskholm:marsh_pool",
+      "duskholm:ghost_tree",
+      "duskholm:ghost_reed_patch"
     ]
   ],
   "spawn_costs": {},
@@ -53,6 +56,12 @@
         "weight": 8,
         "minCount": 2,
         "maxCount": 3
+      },
+      {
+        "type": "duskholm:marsh_wisp",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -62,6 +71,12 @@
         "weight": 40,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "duskholm:mire_lurker",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "underground_water_creature": [],

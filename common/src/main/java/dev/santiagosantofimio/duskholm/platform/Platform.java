@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.platform;
 
+import net.minecraft.sounds.SoundEvent;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.Entity;
@@ -33,6 +34,8 @@ public interface Platform {
 
 	<T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacements.Type placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate);
+
+	Supplier<SoundEvent> registerSound(String name);
 
 	Path configDirectory();
 }

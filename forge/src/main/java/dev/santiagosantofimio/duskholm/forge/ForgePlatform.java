@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.forge;
 
+import net.minecraft.sounds.SoundEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
@@ -34,6 +35,7 @@ public final class ForgePlatform implements Platform {
 	private final DeferredRegister<EntityType<?>> entityTypes = DeferredRegister.create(ForgeRegistries.ENTITIES,
 			DuskholmMod.MOD_ID);
 	private final DeferredRegister<Feature<?>> features = DeferredRegister.create(ForgeRegistries.FEATURES, DuskholmMod.MOD_ID);
+	private final DeferredRegister<SoundEvent> sounds = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, DuskholmMod.MOD_ID);
 	private final List<Consumer<EntityAttributeCreationEvent>> attributeHandlers = new ArrayList<>();
 	private final List<Runnable> placementHandlers = new ArrayList<>();
 
@@ -42,6 +44,7 @@ public final class ForgePlatform implements Platform {
 		items.register(bus);
 		entityTypes.register(bus);
 		features.register(bus);
+		sounds.register(bus);
 		bus.addListener(this::onAttributes);
 		bus.addListener(this::onCommonSetup);
 	}
@@ -92,6 +95,11 @@ public final class ForgePlatform implements Platform {
 	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacements.Type placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
 		placementHandlers.add(() -> SpawnPlacements.register(type.get(), placement, heightmap, predicate));
+	}
+
+	@Override
+	public Supplier<SoundEvent> registerSound(String name) {
+		return sounds.register(name, () -> new SoundEvent(DuskholmMod.id(name)));
 	}
 
 	@Override

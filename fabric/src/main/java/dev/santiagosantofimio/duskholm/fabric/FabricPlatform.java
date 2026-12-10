@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.fabric;
 
+import net.minecraft.sounds.SoundEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
@@ -68,6 +69,13 @@ public final class FabricPlatform implements Platform {
 	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacements.Type placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
 		SpawnPlacements.register(type.get(), placement, heightmap, predicate);
+	}
+
+	@Override
+	public Supplier<SoundEvent> registerSound(String name) {
+		SoundEvent sound = Registry.register(Registry.SOUND_EVENT, DuskholmMod.id(name),
+				new SoundEvent(DuskholmMod.id(name)));
+		return () -> sound;
 	}
 
 	@Override

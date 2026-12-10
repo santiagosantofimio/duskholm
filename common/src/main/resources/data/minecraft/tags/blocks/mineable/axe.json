@@ -1,6 +1,9 @@
 {
   "values": [
     "#duskholm:duskwood_logs",
-    "duskholm:duskwood_planks"
+    "duskholm:duskwood_planks",
+    "duskholm:glowcap_block",
+    "duskholm:glowcap_stem",
+    "duskholm:ghostwood_log"
   ]
 }

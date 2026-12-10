@@ -37,7 +37,8 @@
                 ],
                 "blocks": [
                   "duskholm:dusk_soil",
-                  "minecraft:calcite"
+                  "minecraft:calcite",
+                  "duskholm:prism_soil"
                 ]
               }
             ]

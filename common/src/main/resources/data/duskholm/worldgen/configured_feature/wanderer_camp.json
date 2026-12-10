@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:wanderer_camp/main",
+    "y_offset": -2
+  }
+}

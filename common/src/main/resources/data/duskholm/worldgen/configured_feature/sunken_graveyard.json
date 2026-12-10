@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:sunken_graveyard/main",
+    "y_offset": -2
+  }
+}
