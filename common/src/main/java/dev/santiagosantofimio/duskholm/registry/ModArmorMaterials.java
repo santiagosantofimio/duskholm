@@ -21,6 +21,11 @@ public final class ModArmorMaterials {
 	public static final ArmorMaterial DUSKITE = new ArmorMaterial(35, defense(), 12, SoundEvents.ARMOR_EQUIP_DIAMOND,
 			2.0F, 0.0F, DUSKITE_REPAIR, DUSKITE_ASSET);
 
+	public static final ResourceKey<EquipmentAsset> SOVEREIGN_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID,
+			DuskholmMod.id("sovereign_duskite"));
+	public static final ArmorMaterial SOVEREIGN_DUSKITE = new ArmorMaterial(40, defense(), 15,
+			SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F, DUSKITE_REPAIR, SOVEREIGN_ASSET);
+
 	private ModArmorMaterials() {
 	}
 

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "duskholm:item/glimmerhen_spawn_egg"
+  }
+}

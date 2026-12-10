@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "duskholm:block/glowcap_stem"
+    },
+    "axis=z": {
+      "model": "duskholm:block/glowcap_stem",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "duskholm:block/glowcap_stem",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

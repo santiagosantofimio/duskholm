@@ -7,7 +7,7 @@
   "height": 256,
   "logical_height": 256,
   "infiniburn": "#minecraft:infiniburn_overworld",
-  "ambient_light": 0.1,
+  "ambient_light": 0.35,
   "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
@@ -21,6 +21,7 @@
       "explodes": true
     },
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:visual/sky_light_factor": 0.35
+    "minecraft:visual/sky_light_factor": 0.55,
+    "minecraft:visual/sunrise_sunset_color": "#00000000"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "duskholm:wanderer_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 4,
+    "salt": 6180339
+  }
+}
