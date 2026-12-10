@@ -1,0 +1,64 @@
+package dev.santiagosantofimio.duskholm.world.feature;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import dev.santiagosantofimio.duskholm.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.Feature;
+
+public final class MarshPoolFeature implements Feature {
+
+	public static final MapCodec<MarshPoolFeature> CODEC = MapCodec.unit(MarshPoolFeature::new);
+
+	@Override
+	public MapCodec<MarshPoolFeature> codec() {
+		return CODEC;
+	}
+
+	@Override
+	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos base) {
+
+		BlockPos surface = base.below();
+		if (!level.getBlockState(surface).is(Blocks.MUD)) {
+			return false;
+		}
+		int radius = 3 + random.nextInt(3);
+		boolean placed = false;
+		for (int x = -radius; x <= radius; x++) {
+			for (int z = -radius; z <= radius; z++) {
+				if (x * x + z * z > radius * radius - random.nextInt(4)) {
+					continue;
+				}
+				BlockPos pos = surface.offset(x, 0, z);
+				if (!holdsWater(level, pos)) {
+					continue;
+				}
+				setBlock(level, pos, Blocks.WATER.defaultBlockState());
+				setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
+				if (random.nextInt(7) == 0) {
+					setBlock(level, pos.above(), ModBlocks.SPECTRAL_LILY.get().defaultBlockState());
+				}
+				placed = true;
+			}
+		}
+		return placed;
+	}
+
+	private static boolean holdsWater(WorldGenLevel level, BlockPos pos) {
+		if (!level.getBlockState(pos).is(Blocks.MUD) || !level.getBlockState(pos.below()).isSolid()
+				|| level.getBlockState(pos.above()).isSolid()) {
+			return false;
+		}
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			BlockPos neighbor = pos.relative(side);
+			if (!level.getBlockState(neighbor).isSolid() && !level.getFluidState(neighbor).isSource()) {
+				return false;
+			}
+		}
+		return true;
+	}
+}

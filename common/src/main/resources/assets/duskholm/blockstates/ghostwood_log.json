@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "duskholm:block/ghostwood_log"
+    },
+    "axis=z": {
+      "model": "duskholm:block/ghostwood_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "duskholm:block/ghostwood_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

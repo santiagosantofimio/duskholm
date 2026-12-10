@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:mire_pearl"
+    },
+    "title": {
+      "translate": "advancement.duskholm.matriarch.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.matriarch.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "duskholm:mire_matriarch"
+          },
+          "type": "minecraft:entity_properties"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:root"
+}

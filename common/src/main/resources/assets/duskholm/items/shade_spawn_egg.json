@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/template_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 1774656
-      },
-      {
-        "type": "minecraft:constant",
-        "value": 10447584
-      }
-    ]
+    "model": "duskholm:item/shade_spawn_egg"
   }
 }

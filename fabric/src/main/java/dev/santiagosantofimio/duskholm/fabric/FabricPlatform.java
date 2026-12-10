@@ -1,5 +1,8 @@
 package dev.santiagosantofimio.duskholm.fabric;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.sounds.SoundEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platform;
 import java.nio.file.Path;
@@ -63,6 +66,18 @@ public final class FabricPlatform implements Platform {
 	public <T extends Mob> void registerSpawnPlacement(Supplier<EntityType<T>> type, SpawnPlacementType placement,
 			Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
 		SpawnPlacements.register(type.get(), placement, heightmap, predicate);
+	}
+
+	@Override
+	public void registerFeature(String name, Supplier<MapCodec<? extends Feature>> factory) {
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, DuskholmMod.id(name), factory.get());
+	}
+
+	@Override
+	public Supplier<SoundEvent> registerSound(String name) {
+		SoundEvent sound = Registry.register(BuiltInRegistries.SOUND_EVENT, DuskholmMod.id(name),
+				SoundEvent.createVariableRangeEvent(DuskholmMod.id(name)));
+		return () -> sound;
 	}
 
 	@Override

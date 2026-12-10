@@ -1,8 +1,13 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import dev.santiagosantofimio.duskholm.block.SpectralLilyBlock;
+import dev.santiagosantofimio.duskholm.block.LanternVineBlock;
+import dev.santiagosantofimio.duskholm.block.GloamGrassBlock;
 import dev.santiagosantofimio.duskholm.block.ConstellationPillarBlock;
 import dev.santiagosantofimio.duskholm.block.StarAltarBlock;
 import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
+import dev.santiagosantofimio.duskholm.block.MistGeyserBlock;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
@@ -35,6 +40,24 @@ public final class ModBlocks {
 	public static Supplier<Block> DUSKITE_ORE;
 	public static Supplier<Block> DEEPSLATE_DUSKITE_ORE;
 	public static Supplier<Block> DUSKITE_BLOCK;
+	public static Supplier<Block> MIST_GEYSER;
+
+	public static Supplier<Block> GLOAM_TURF;
+	public static Supplier<Block> GLOAM_GRASS;
+	public static Supplier<Block> LANTERN_VINE;
+	public static Supplier<Block> GLOWCAP_BLOCK;
+	public static Supplier<Block> GLOWCAP_STEM;
+	public static Supplier<Block> PRISM_SOIL;
+	public static Supplier<Block> ROSE_CRYSTAL_BLOCK;
+	public static Supplier<Block> CRYSTAL_CLUSTER;
+	public static Supplier<Block> PRISM_GRASS;
+	public static Supplier<Block> GHOST_REED;
+	public static Supplier<Block> SPECTRAL_LILY;
+	public static Supplier<Block> GHOST_MOSS;
+	public static Supplier<Block> GHOSTWOOD_LOG;
+	public static Supplier<Block> HOLLOW_MOSS;
+	public static Supplier<Block> HOLLOW_FUNGUS;
+	public static Supplier<Block> RUNE_STONE;
 
 	private ModBlocks() {
 	}
@@ -78,6 +101,38 @@ public final class ModBlocks {
 		DEEPSLATE_DUSKITE_ORE = block("deepslate_duskite_ore", properties -> new DropExperienceBlock(UniformInt.of(2, 5),
 				properties.mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE)
 						.requiresCorrectToolForDrops()));
+		GLOAM_TURF = block("gloam_turf", properties -> new Block(properties.mapColor(MapColor.COLOR_CYAN).strength(0.6F).sound(SoundType.GRASS)));
+		GLOAM_GRASS = block("gloam_grass", properties -> new GloamGrassBlock(properties.mapColor(MapColor.COLOR_CYAN).noCollision()
+				.instabreak().replaceable().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+		LANTERN_VINE = block("lantern_vine", properties -> new LanternVineBlock(properties.mapColor(MapColor.COLOR_YELLOW).noCollision()
+				.instabreak().sound(SoundType.CAVE_VINES).lightLevel(state -> 12)));
+		GLOWCAP_BLOCK = block("glowcap_block", properties -> new Block(properties.mapColor(MapColor.COLOR_PURPLE).strength(0.4F)
+				.sound(SoundType.WART_BLOCK).lightLevel(state -> 9)));
+		GLOWCAP_STEM = block("glowcap_stem", properties -> new RotatedPillarBlock(properties.mapColor(MapColor.TERRACOTTA_WHITE)
+				.strength(0.8F).sound(SoundType.STEM)));
+		PRISM_SOIL = block("prism_soil", properties -> new Block(properties.mapColor(MapColor.ICE).strength(0.6F).sound(SoundType.CALCITE)));
+		ROSE_CRYSTAL_BLOCK = block("rose_crystal_block", properties -> new Block(properties.mapColor(MapColor.COLOR_PINK).strength(0.8F)
+				.sound(SoundType.AMETHYST).lightLevel(state -> 7)));
+		CRYSTAL_CLUSTER = block("crystal_cluster", properties -> new GloamGrassBlock(properties.mapColor(MapColor.DIAMOND).noCollision()
+				.instabreak().sound(SoundType.AMETHYST_CLUSTER).lightLevel(state -> 9)));
+		PRISM_GRASS = block("prism_grass", properties -> new GloamGrassBlock(properties.mapColor(MapColor.ICE).noCollision().instabreak()
+				.replaceable().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+		GHOST_REED = block("ghost_reed", properties -> new GloamGrassBlock(properties.mapColor(MapColor.COLOR_LIGHT_GRAY).noCollision()
+				.instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).lightLevel(state -> 4)));
+		SPECTRAL_LILY = block("spectral_lily", properties -> new SpectralLilyBlock(properties.mapColor(MapColor.PLANT).instabreak()
+				.sound(SoundType.LILY_PAD).noOcclusion().lightLevel(state -> 6)));
+		GHOST_MOSS = block("ghost_moss", properties -> new LanternVineBlock(properties.mapColor(MapColor.COLOR_LIGHT_GREEN).noCollision()
+				.instabreak().sound(SoundType.CAVE_VINES)));
+		GHOSTWOOD_LOG = block("ghostwood_log", properties -> new RotatedPillarBlock(properties.mapColor(MapColor.COLOR_LIGHT_GRAY)
+				.strength(2.0F).sound(SoundType.WOOD)));
+		HOLLOW_MOSS = block("hollow_moss", properties -> new Block(properties.mapColor(MapColor.COLOR_BLUE).strength(0.6F).sound(SoundType.MOSS)));
+		HOLLOW_FUNGUS = block("hollow_fungus", properties -> new GloamGrassBlock(properties.mapColor(MapColor.COLOR_CYAN).noCollision()
+				.instabreak().sound(SoundType.FUNGUS).offsetType(BlockBehaviour.OffsetType.XZ).lightLevel(state -> 9)));
+		RUNE_STONE = block("rune_stone", properties -> new Block(properties.mapColor(MapColor.DEEPSLATE).strength(3.0F, 6.0F)
+				.requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE).lightLevel(state -> 10)));
+		MIST_GEYSER = block("mist_geyser", properties -> new MistGeyserBlock(properties
+				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0F, 6.0F).sound(SoundType.TUFF).lightLevel(state -> 9)
+				.requiresCorrectToolForDrops()));
 		DUSKITE_BLOCK = block("duskite_block", properties -> new Block(properties
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).sound(SoundType.METAL)
 				.requiresCorrectToolForDrops()));
