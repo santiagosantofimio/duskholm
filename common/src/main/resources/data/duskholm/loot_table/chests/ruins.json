@@ -105,6 +105,29 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "duskholm:star_seal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{duskholm_seal:\"ruins\"}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "seal.duskholm.ruins"
+              },
+              "target": "item_name"
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "duskholm:chests/ruins"

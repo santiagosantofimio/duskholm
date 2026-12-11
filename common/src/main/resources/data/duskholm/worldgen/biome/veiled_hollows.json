@@ -25,31 +25,6 @@
     ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {},
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [
-      {
-        "type": "duskholm:lamp_snail",
-        "weight": 8,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
-    "misc": [],
-    "monster": [
-      {
-        "type": "duskholm:shade",
-        "weight": 80,
-        "minCount": 2,
-        "maxCount": 4
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.4,
   "effects": {
     "foliage_color": "#2f62aa",
@@ -75,6 +50,36 @@
         },
         "probability": 0.006
       }
-    ]
+    ],
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "type": "duskholm:lamp_snail",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 8
+            }
+          ],
+          "monster": [
+            {
+              "type": "duskholm:shade",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 80
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    }
   }
 }

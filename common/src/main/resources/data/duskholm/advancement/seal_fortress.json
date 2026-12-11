@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:duskite_ingot"
+    },
+    "title": {
+      "translate": "advancement.duskholm.seal_fortress.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.seal_fortress.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:star_seal",
+            "predicates": {
+              "minecraft:custom_data": "{duskholm_seal:\"fortress\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_ruins"
+}

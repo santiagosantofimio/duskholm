@@ -21,43 +21,6 @@
     ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {},
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [
-      {
-        "type": "duskholm:glimmerhen",
-        "weight": 6,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "duskholm:gloomhorn",
-        "weight": 6,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "duskholm:prism_beetle",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      }
-    ],
-    "misc": [],
-    "monster": [
-      {
-        "type": "duskholm:shade",
-        "weight": 40,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.7,
   "effects": {
     "foliage_color": "#b59cf0",
@@ -83,6 +46,54 @@
         },
         "probability": 0.001
       }
-    ]
+    ],
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "type": "duskholm:glimmerhen",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 6
+            },
+            {
+              "type": "duskholm:gloomhorn",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 6
+            },
+            {
+              "type": "duskholm:prism_beetle",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "type": "duskholm:shade",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 40
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    }
   }
 }

@@ -54,7 +54,7 @@ public final class HollowObeliskFeature implements Feature {
 		BlockPos chest = base.north();
 		setBlock(level, chest, Blocks.CHEST.defaultBlockState());
 		RandomizableContainer.setBlockEntityLootTable(level, random, chest,
-				ResourceKey.create(Registries.LOOT_TABLE, DuskholmMod.id("chests/ruins")));
+				ResourceKey.create(Registries.LOOT_TABLE, DuskholmMod.id("chests/obelisk")));
 		return true;
 	}
 }
