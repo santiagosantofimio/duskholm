@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:constellation_pillar"
+    },
+    "title": {
+      "translate": "advancement.duskholm.pillars.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.pillars.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:constellation_pillar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:altar"
+}

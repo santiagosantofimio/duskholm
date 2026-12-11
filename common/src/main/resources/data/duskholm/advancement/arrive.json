@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:glow_bloom"
+    },
+    "title": {
+      "translate": "advancement.duskholm.arrive.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.arrive.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "duskholm:duskholm"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:pillars",
+  "rewards": {
+    "experience": 30
+  }
+}
