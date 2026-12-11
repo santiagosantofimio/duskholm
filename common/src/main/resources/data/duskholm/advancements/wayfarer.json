@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.duskholm.wayfarer.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.wayfarer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gloaming_grove": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "duskholm:gloaming_grove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "crystal_plain": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "duskholm:crystal_plain"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "spectral_swamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "duskholm:spectral_swamp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "veiled_hollows": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "duskholm:veiled_hollows"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gloaming_grove"
+    ],
+    [
+      "crystal_plain"
+    ],
+    [
+      "spectral_swamp"
+    ],
+    [
+      "veiled_hollows"
+    ]
+  ],
+  "parent": "duskholm:arrive",
+  "rewards": {
+    "experience": 100
+  }
+}

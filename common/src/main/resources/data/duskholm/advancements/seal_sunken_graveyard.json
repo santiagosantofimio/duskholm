@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancement.duskholm.seal_sunken_graveyard.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.seal_sunken_graveyard.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "duskholm:star_seal"
+            ],
+            "nbt": "{duskholm_seal:\"sunken_graveyard\"}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_wanderer_camp"
+}

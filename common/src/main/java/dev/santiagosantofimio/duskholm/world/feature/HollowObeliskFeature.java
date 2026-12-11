@@ -51,7 +51,7 @@ public final class HollowObeliskFeature extends Feature<NoneFeatureConfiguration
 		}
 		BlockPos chest = base.north();
 		setBlock(level, chest, Blocks.CHEST.defaultBlockState());
-		RandomizableContainerBlockEntity.setLootTable(level, random, chest, DuskholmMod.id("chests/ruins"));
+		RandomizableContainerBlockEntity.setLootTable(level, random, chest, DuskholmMod.id("chests/obelisk"));
 		return true;
 	}
 }
