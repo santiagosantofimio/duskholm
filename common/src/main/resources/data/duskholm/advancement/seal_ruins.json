@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:raw_duskite"
+    },
+    "title": {
+      "translate": "advancement.duskholm.seal_ruins.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.seal_ruins.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:star_seal",
+            "predicates": {
+              "minecraft:custom_data": "{duskholm_seal:\"ruins\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:arrive"
+}

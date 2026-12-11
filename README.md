@@ -23,7 +23,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor, and the Sovereign upgrade.
 - Creatures: Glimmerhen, the rideable Gloomhorn, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail, and the hostile Shade and Mire Lurker, each with its own model and ability.
-- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures.
+- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures, each with its own loot, Star Seal and advancement.
 - Small ruins with loot, the nest of the Mire Matriarch and a fortress guarded by the Dusk Sovereign boss.
 - Advancements, a JSON config and the `/duskholm` command.
 
@@ -62,6 +62,10 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | mireLurkerDamage | 4.0 | Mire Lurker attack damage |
 | matriarchHealth | 120.0 | Mire Matriarch health |
 | matriarchDamage | 7.0 | Mire Matriarch attack damage |
+| relicCooldownSeconds | 45 | Wait between uses of a relic |
+| watcherFeatherSeconds | 12 | Slow falling from the Watcher's Feather |
+| graveBellSeconds | 10 | How long the Grave Bell reveals monsters |
+| graveBellRange | 24.0 | Reach of the Grave Bell, in blocks |
 
 ## Commands
 
