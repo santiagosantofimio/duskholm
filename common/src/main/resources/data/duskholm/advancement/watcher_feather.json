@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:watcher_feather"
+    },
+    "title": {
+      "translate": "advancement.duskholm.watcher_feather.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.watcher_feather.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:watcher_feather"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_watchtower"
+}

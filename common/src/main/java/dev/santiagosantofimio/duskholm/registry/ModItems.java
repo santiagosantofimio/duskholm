@@ -3,6 +3,8 @@ package dev.santiagosantofimio.duskholm.registry;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
+import dev.santiagosantofimio.duskholm.item.GraveBellItem;
+import dev.santiagosantofimio.duskholm.item.WatcherFeatherItem;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.ArrayList;
 import java.util.List;
@@ -87,6 +89,10 @@ public final class ModItems {
 	public static Supplier<Item> MARSH_WISP_SPAWN_EGG;
 	public static Supplier<Item> LAMP_SNAIL_SPAWN_EGG;
 
+	public static Supplier<Item> STAR_SEAL;
+	public static Supplier<Item> WATCHER_FEATHER;
+	public static Supplier<Item> GRAVE_BELL;
+
 	private ModItems() {
 	}
 
@@ -157,6 +163,11 @@ public final class ModItems {
 		SOVEREIGN_BOOTS = sovereignArmor("sovereign_boots", ArmorItem.Type.BOOTS);
 		MIRE_PEARL = item("mire_pearl",
 				() -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16).food(pearlEffects())));
+		STAR_SEAL = item("star_seal", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+		WATCHER_FEATHER = item("watcher_feather",
+				() -> new WatcherFeatherItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		GRAVE_BELL = item("grave_bell",
+				() -> new GraveBellItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);

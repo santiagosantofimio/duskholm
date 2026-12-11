@@ -8,6 +8,16 @@ import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
 import dev.santiagosantofimio.duskholm.world.GeyserLaunch;
 import java.util.List;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.advancements.AdvancementHolder;
+import java.util.Set;
+import java.util.HashSet;
+import dev.santiagosantofimio.duskholm.entity.ShadeEntity;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -155,6 +165,82 @@ public class UpdateGameTests implements FabricGameTest {
 		bosses.forEach(MireMatriarchEntity::discard);
 		for (BlockPos pos : BlockPos.betweenClosed(origin, origin.offset(10, 5, 10))) {
 			level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void structureChestsGrantSealsAndRelics(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		List<String> structures = List.of("ruins", "wanderer_camp", "watchtower", "lantern_shrine", "ruined_library",
+				"crystal_observatory", "sunken_graveyard", "stilt_hut", "matriarch_nest", "fortress");
+		Set<Item> relics = new HashSet<>();
+		for (String structure : structures) {
+			LootTable table = helper.getLevel().getServer().reloadableRegistries()
+					.getLootTable(ResourceKey.create(Registries.LOOT_TABLE, DuskholmMod.id("chests/" + structure)));
+			LootParams params = new LootParams.Builder(helper.getLevel())
+					.withParameter(LootContextParams.ORIGIN, player.position())
+					.create(LootContextParamSets.CHEST);
+			int seals = 0;
+			for (int attempt = 0; attempt < 40; attempt++) {
+				for (ItemStack stack : table.getRandomItems(params)) {
+					if (stack.is(ModItems.WATCHER_FEATHER.get()) || stack.is(ModItems.GRAVE_BELL.get())) {
+						relics.add(stack.getItem());
+						helper.assertTrue(structure.equals(stack.is(ModItems.GRAVE_BELL.get()) ? "sunken_graveyard" : "watchtower"),
+								"relic in the wrong structure: " + structure);
+					}
+					if (stack.is(ModItems.STAR_SEAL.get()) && seals++ == 0) {
+						player.getInventory().add(stack);
+					}
+				}
+			}
+			helper.assertTrue(seals == 40, "every chest needs a seal: " + structure);
+			player.containerMenu.broadcastChanges();
+			player.inventoryMenu.broadcastChanges();
+			assertAdvancement(helper, player, "seal_" + structure);
+		}
+		assertAdvancement(helper, player, "cartographer");
+		helper.assertTrue(relics.size() == 2, "both relics should appear");
+		helper.succeed();
+	}
+
+	private static void assertAdvancement(GameTestHelper helper, ServerPlayer player, String name) {
+		AdvancementHolder advancement = helper.getLevel().getServer().getAdvancements().get(DuskholmMod.id(name));
+		helper.assertTrue(advancement != null, "missing advancement " + name);
+		helper.assertTrue(player.getAdvancements().getOrStartProgress(advancement).isDone(), "not granted: " + name);
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void relicsApplyEffectsAndCoolDown(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		player.moveTo(helper.absoluteVec(new Vec3(2.5, 2.0, 2.5)));
+		ShadeEntity shade = helper.spawnWithNoFreeWill(ModEntities.SHADE.get(), new BlockPos(4, 2, 4));
+		for (Item relic : List.of(ModItems.WATCHER_FEATHER.get(), ModItems.GRAVE_BELL.get())) {
+			ItemStack stack = new ItemStack(relic);
+			player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+			stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+			helper.assertTrue(player.getCooldowns().isOnCooldown(relic), "relic should cool down");
+		}
+		helper.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING), "feather should slow the fall");
+		helper.assertTrue(shade.hasEffect(MobEffects.GLOWING), "bell should reveal monsters");
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void progressionAdvancementsFollowTheItems(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		List<Item> items = List.of(ModItems.DUSK_SHARD.get(), ModItems.STAR_ALTAR.get(), ModItems.CONSTELLATION_PILLAR.get(),
+				ModItems.DUSKITE_SWORD.get(), ModItems.MIRE_PEARL.get(), ModItems.SOVEREIGN_CORE.get(),
+				ModItems.WATCHER_FEATHER.get(), ModItems.GRAVE_BELL.get());
+		items.forEach(item -> player.getInventory().add(new ItemStack(item)));
+		player.inventoryMenu.broadcastChanges();
+		for (String name : List.of("root", "altar", "pillars", "blade", "pearl", "core", "watcher_feather", "grave_bell")) {
+			assertAdvancement(helper, player, name);
+		}
+		for (String name : List.of("arrive", "wayfarer", "lurker", "legend", "rider")) {
+			AdvancementHolder advancement = helper.getLevel().getServer().getAdvancements().get(DuskholmMod.id(name));
+			helper.assertTrue(advancement != null, "missing advancement " + name);
+			helper.assertTrue(!player.getAdvancements().getOrStartProgress(advancement).isDone(), "granted too early: " + name);
 		}
 		helper.succeed();
 	}

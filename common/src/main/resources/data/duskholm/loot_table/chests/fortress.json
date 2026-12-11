@@ -100,6 +100,29 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "duskholm:star_seal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{duskholm_seal:\"fortress\"}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "seal.duskholm.fortress"
+              },
+              "target": "item_name"
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "duskholm:chests/fortress"

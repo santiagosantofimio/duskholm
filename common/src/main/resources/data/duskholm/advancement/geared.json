@@ -31,5 +31,8 @@
       "c"
     ]
   ],
-  "parent": "duskholm:duskite"
+  "parent": "duskholm:blade",
+  "rewards": {
+    "experience": 50
+  }
 }
