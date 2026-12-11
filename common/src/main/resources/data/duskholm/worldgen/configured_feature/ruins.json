@@ -1,18 +1,10 @@
 {
-  "type": "minecraft:decorated",
+  "type": "duskholm:template",
   "config": {
-    "feature": {
-      "type": "duskholm:template",
-      "config": {
-        "template": "duskholm:ruins/small_ruin",
-        "max_slope": 8
-      }
-    },
-    "decorator": {
-      "type": "minecraft:chance",
-      "config": {
-        "chance": 10
-      }
-    }
+    "template": "duskholm:ruins/small_ruin",
+    "max_slope": 8,
+    "spacing": 7,
+    "separation": 3,
+    "salt": 1618033
   }
 }

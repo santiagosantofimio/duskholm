@@ -29,5 +29,8 @@
       "c"
     ]
   ],
-  "parent": "duskholm:root"
+  "parent": "duskholm:lurker",
+  "rewards": {
+    "experience": 100
+  }
 }

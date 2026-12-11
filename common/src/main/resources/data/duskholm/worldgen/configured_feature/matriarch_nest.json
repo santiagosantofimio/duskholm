@@ -1,18 +1,10 @@
 {
-  "type": "minecraft:decorated",
+  "type": "duskholm:template",
   "config": {
-    "feature": {
-      "type": "duskholm:template",
-      "config": {
-        "template": "duskholm:matriarch_nest/mire_nest",
-        "max_slope": 8
-      }
-    },
-    "decorator": {
-      "type": "minecraft:chance",
-      "config": {
-        "chance": 40
-      }
-    }
+    "template": "duskholm:matriarch_nest/mire_nest",
+    "max_slope": 8,
+    "spacing": 14,
+    "separation": 5,
+    "salt": 3141592
   }
 }

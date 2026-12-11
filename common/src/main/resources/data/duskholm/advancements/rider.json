@@ -18,8 +18,10 @@
     "c": {
       "trigger": "minecraft:location",
       "conditions": {
-        "vehicle": {
-          "type": "duskholm:gloomhorn"
+        "player": {
+          "vehicle": {
+            "type": "duskholm:gloomhorn"
+          }
         }
       }
     }
@@ -29,5 +31,5 @@
       "c"
     ]
   ],
-  "parent": "duskholm:root"
+  "parent": "duskholm:arrive"
 }

@@ -17,9 +17,13 @@
   },
   "criteria": {
     "c": {
-      "trigger": "minecraft:changed_dimension",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "to": "duskholm:duskholm"
+        "items": [
+          {
+            "item": "duskholm:dusk_shard"
+          }
+        ]
       }
     }
   },

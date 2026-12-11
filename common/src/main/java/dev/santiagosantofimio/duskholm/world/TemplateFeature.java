@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -31,6 +32,12 @@ public class TemplateFeature extends Feature<TemplateConfig> {
 		Vec3i size = template.getSize();
 		int x0 = pos.getX() & ~15;
 		int z0 = pos.getZ() & ~15;
+		if (!isChosenChunk(level.getSeed(), x0 >> 4, z0 >> 4, config)) {
+			return false;
+		}
+		if (!level.getChunk(x0 >> 4, z0 >> 4).getBlockEntitiesPos().isEmpty()) {
+			return false;
+		}
 		int[][] samples = {
 				{0, 0}, {size.getX() - 1, 0}, {0, size.getZ() - 1}, {size.getX() - 1, size.getZ() - 1},
 				{size.getX() / 2, size.getZ() / 2}};
@@ -61,5 +68,15 @@ public class TemplateFeature extends Feature<TemplateConfig> {
 		}
 		StructurePlaceSettings settings = new StructurePlaceSettings();
 		return template.placeInWorld(level, origin, origin, settings, random, 2);
+	}
+
+	private static boolean isChosenChunk(long seed, int chunkX, int chunkZ, TemplateConfig config) {
+		int regionX = Math.floorDiv(chunkX, config.spacing);
+		int regionZ = Math.floorDiv(chunkZ, config.spacing);
+		WorldgenRandom spread = new WorldgenRandom();
+		spread.setLargeFeatureWithSalt(seed, regionX, regionZ, config.salt);
+		int offsetX = spread.nextInt(config.spacing - config.separation);
+		int offsetZ = spread.nextInt(config.spacing - config.separation);
+		return chunkX == regionX * config.spacing + offsetX && chunkZ == regionZ * config.spacing + offsetZ;
 	}
 }

@@ -105,6 +105,28 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "duskholm:star_seal",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{duskholm_seal:\"ruins\"}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "seal.duskholm.ruins"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

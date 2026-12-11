@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+
+- A progression path in the advancements, from the first Dusk Shard to a final Legend of Duskholm challenge, with experience rewards.
+- Fixed the riding advancement being granted without riding.
+- Every structure has its own chest loot.
+- Two relics that only appear in one structure each: the Watcher's Feather in the Watchtower, which slows your fall, and the Grave Bell in the Sunken Graveyard, which reveals nearby monsters.
+- Every structure chest holds a Star Seal with the name of the place. Eleven new advancements track them.
+- Four new config keys for the relics.
+- Chests that were already generated keep their old loot.
+- Fixed structures being built on top of each other.
+- Structures are now spread like in the other versions instead of clustering in the same chunks.
+
 ## 1.2.0
 
 - Four more structures with loot: the Watchtower, the Ruined Library, the Sunken Graveyard and the Wanderer Camp.

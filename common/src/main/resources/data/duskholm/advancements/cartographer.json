@@ -1,0 +1,165 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:star_seal"
+    },
+    "title": {
+      "translate": "advancement.duskholm.cartographer.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.cartographer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ruins": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"ruins\"}"
+          }
+        ]
+      }
+    },
+    "wanderer_camp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"wanderer_camp\"}"
+          }
+        ]
+      }
+    },
+    "watchtower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"watchtower\"}"
+          }
+        ]
+      }
+    },
+    "lantern_shrine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"lantern_shrine\"}"
+          }
+        ]
+      }
+    },
+    "ruined_library": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"ruined_library\"}"
+          }
+        ]
+      }
+    },
+    "crystal_observatory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"crystal_observatory\"}"
+          }
+        ]
+      }
+    },
+    "sunken_graveyard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"sunken_graveyard\"}"
+          }
+        ]
+      }
+    },
+    "stilt_hut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"stilt_hut\"}"
+          }
+        ]
+      }
+    },
+    "matriarch_nest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"matriarch_nest\"}"
+          }
+        ]
+      }
+    },
+    "fortress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"fortress\"}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruins"
+    ],
+    [
+      "wanderer_camp"
+    ],
+    [
+      "watchtower"
+    ],
+    [
+      "lantern_shrine"
+    ],
+    [
+      "ruined_library"
+    ],
+    [
+      "crystal_observatory"
+    ],
+    [
+      "sunken_graveyard"
+    ],
+    [
+      "stilt_hut"
+    ],
+    [
+      "matriarch_nest"
+    ],
+    [
+      "fortress"
+    ]
+  ],
+  "parent": "duskholm:seal_ruins",
+  "rewards": {
+    "experience": 500
+  }
+}

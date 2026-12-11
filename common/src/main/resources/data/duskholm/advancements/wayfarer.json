@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.duskholm.wayfarer.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.wayfarer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gloaming_grove": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "duskholm:gloaming_grove"
+      }
+    },
+    "crystal_plain": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "duskholm:crystal_plain"
+      }
+    },
+    "spectral_swamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "duskholm:spectral_swamp"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gloaming_grove"
+    ],
+    [
+      "crystal_plain"
+    ],
+    [
+      "spectral_swamp"
+    ]
+  ],
+  "parent": "duskholm:arrive",
+  "rewards": {
+    "experience": 100
+  }
+}

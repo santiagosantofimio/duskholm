@@ -1,18 +1,10 @@
 {
-  "type": "minecraft:decorated",
+  "type": "duskholm:template",
   "config": {
-    "feature": {
-      "type": "duskholm:template",
-      "config": {
-        "template": "duskholm:ruined_library/main",
-        "max_slope": 8
-      }
-    },
-    "decorator": {
-      "type": "minecraft:chance",
-      "config": {
-        "chance": 30
-      }
-    }
+    "template": "duskholm:ruined_library/main",
+    "max_slope": 8,
+    "spacing": 8,
+    "separation": 3,
+    "salt": 1414213
   }
 }

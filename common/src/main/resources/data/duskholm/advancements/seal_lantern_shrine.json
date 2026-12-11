@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:glow_bloom"
+    },
+    "title": {
+      "translate": "advancement.duskholm.seal_lantern_shrine.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.seal_lantern_shrine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"lantern_shrine\"}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_watchtower"
+}

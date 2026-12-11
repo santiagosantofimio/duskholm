@@ -70,5 +70,8 @@
       "boots"
     ]
   ],
-  "parent": "duskholm:sovereign"
+  "parent": "duskholm:core",
+  "rewards": {
+    "experience": 300
+  }
 }
