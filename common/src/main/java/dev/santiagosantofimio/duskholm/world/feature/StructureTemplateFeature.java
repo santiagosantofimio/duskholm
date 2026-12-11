@@ -38,6 +38,9 @@ public final class StructureTemplateFeature extends Feature<StructureTemplateFea
 		}
 		int originX = context.origin().getX() & ~15;
 		int originZ = context.origin().getZ() & ~15;
+		if (!level.getChunk(originX >> 4, originZ >> 4).getBlockEntitiesPos().isEmpty()) {
+			return false;
+		}
 		int centerX = originX + template.getSize().getX() / 2;
 		int centerZ = originZ + template.getSize().getZ() / 2;
 		int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, centerX, centerZ);

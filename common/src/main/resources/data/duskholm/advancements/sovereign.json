@@ -35,5 +35,8 @@
       "c"
     ]
   ],
-  "parent": "duskholm:geared"
+  "parent": "duskholm:geared",
+  "rewards": {
+    "experience": 300
+  }
 }

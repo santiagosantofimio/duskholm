@@ -33,6 +33,10 @@ public final class DuskholmConfig {
 		DEFAULTS.put("mireLurkerDamage", 4.0);
 		DEFAULTS.put("matriarchHealth", 120.0);
 		DEFAULTS.put("matriarchDamage", 7.0);
+		DEFAULTS.put("relicCooldownSeconds", 45);
+		DEFAULTS.put("watcherFeatherSeconds", 12);
+		DEFAULTS.put("graveBellSeconds", 10);
+		DEFAULTS.put("graveBellRange", 24.0);
 	}
 
 	private final Map<String, Number> values;
@@ -127,6 +131,22 @@ public final class DuskholmConfig {
 
 	public double matriarchDamage() {
 		return values.get("matriarchDamage").doubleValue();
+	}
+
+	public int relicCooldownTicks() {
+		return Math.max(0, values.get("relicCooldownSeconds").intValue()) * 20;
+	}
+
+	public int watcherFeatherTicks() {
+		return Math.max(1, values.get("watcherFeatherSeconds").intValue()) * 20;
+	}
+
+	public int graveBellTicks() {
+		return Math.max(1, values.get("graveBellSeconds").intValue()) * 20;
+	}
+
+	public double graveBellRange() {
+		return Math.min(64.0, Math.max(1.0, values.get("graveBellRange").doubleValue()));
 	}
 
 	public int bossSummonIntervalTicks() {

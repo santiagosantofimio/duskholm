@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:mire_pearl"
+    },
+    "title": {
+      "translate": "advancement.duskholm.pearl.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.pearl.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "duskholm:mire_pearl"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:matriarch"
+}
